@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Václav Géryk – portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: věcné, sebevědomé, bez vaty – student informační vědy
+   IDEA: knihovní lístkový katalog – každý předmět je katalogizační lístek se signaturou
+   PICTURE: vějíř katalogizačních lístků, horní lístek popisuje autora portfolia
+   COLOUR+TYPE: papírově bílá a grafitová, červená linka lístku jako akcent; Archivo široké + Inter + Plex Mono jen na kódy
+   LAYOUT: přepínač Studium / Práce; studium = úvod, o mně, cesta studiem, předměty, příspěvky; práce = praxe, projekty, dovednosti */
+:root{color-scheme:light dark;--bg:light-dark(#efeee9,#15171a);--card:light-dark(#ffffff,#1f2226);--ink:light-dark(#16181b,#eceae4);--mute:light-dark(#5d6168,#a3a7ad);--line:light-dark(#d6d3ca,#33373d);--red:light-dark(#d93a26,#ff6a52);--fi:light-dark(#1f5a8f,#7fb6ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+.code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(44px,6vw,96px) 0}
+.band.alt{background:var(--card);border-block:1px solid var(--line)}
+.band h2{font-size:clamp(32px,4vw,46px)}
+.lead{font-size:17px;color:var(--mute);max-width:62ch;margin:12px 0 0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.logo{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:17px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--red)}
+.hr{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:8px;padding:3px;gap:2px}
+.seg button{font:600 14px Inter,sans-serif;color:var(--ink);background:transparent;border:0;border-radius:5px;padding:0 14px;min-height:38px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{font-weight:600;font-size:14px;text-decoration:none;padding:0 10px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
+@media(max-width:760px){nav{display:none}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#studium"><i></i>Václav Géryk</a>
+  <div class="hr">
+    <nav id="nav"></nav>
+    <div class="seg" role="group" aria-label="Část portfolia">
+      <button type="button" data-view="studium" aria-pressed="true">Studium</button>
+      <button type="button" data-view="prace" aria-pressed="false">Práce</button>
+    </div>
+  </div>
+</div></header>
+
+<main id="v-studium">
+
+<style>
+.hero{padding:clamp(36px,6vw,88px) 0 clamp(40px,6vw,96px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,58px)}
+.hero h1 span{display:block;color:var(--mute);font-size:.55em;font-weight:700;margin-top:14px}
+.hero p{font-size:17px;max-width:54ch;margin:22px 0 0;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,64px);border-block:1px solid var(--ink)}
+.stats div{padding:20px 20px 18px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-size:clamp(34px,4.2vw,54px);line-height:1}
+.stats small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0;padding-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+.stack{position:relative;height:clamp(300px,34vw,400px);margin-bottom:34px}
+.lc{position:absolute;inset:auto 0 0 0;margin:auto;width:min(100%,440px);aspect-ratio:5/3;background:var(--card);border-radius:4px;box-shadow:0 1px 0 var(--line),0 18px 40px -22px rgba(0,0,0,.45);padding:22px 24px 18px;display:flex;flex-direction:column;border-top:3px solid var(--red);transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.lc::after{content:"";position:absolute;left:50%;bottom:12px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.deck{all:unset;position:absolute;inset:0;cursor:pointer;display:block}
+.deck:focus-visible .p0{outline:2px solid var(--red);outline-offset:4px}
+.lc>*{transition:opacity .25s}
+.lc.p0{z-index:4}
+.lc.p1{z-index:3;transform:translate(-14px,-30px) rotate(-3deg)}
+.lc.p2{z-index:2;transform:translate(18px,-58px) rotate(5deg)}
+.lc.p3{z-index:1;transform:translate(18px,-58px) rotate(5deg);opacity:0}
+.lc:not(.p0)>*{opacity:0}
+.lc.out{z-index:5;transform:translate(70px,30px) rotate(10deg);opacity:0}
+.deck:hover .lc.p0{transform:translateY(-4px) rotate(-.6deg)}
+.lc ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.lc li{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px}
+.hint{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:13px;color:var(--mute);margin:0}
+.hint b{font-weight:600;color:var(--ink)}
+.lc .sig{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.lc h3{font-size:clamp(20px,2.2vw,26px);margin:10px 0 8px}
+.lc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:14px}
+.lc dt{color:var(--mute)}.lc dd{margin:0}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}.stack{height:300px}}
+</style>
+<section class="hero" id="studium"><div class="wrap hgrid">
+  <div>
+    <h1>Václav Géryk<span>Student KISK, design informačních služeb</span></h1>
+    <p>Studijní portfolio z&nbsp;jednooborového navazujícího magisterského studia na Filozofické fakultě Masarykovy univerzity. Kdo jsem, proč studuji KISK, co si z&nbsp;předmětů odnáším a&nbsp;kam směřuji.</p>
+    <div class="btns"><a class="btn pri" href="#predmety">Předměty a&nbsp;reflexe</a><a class="btn" href="#prace" data-go="prace">Pracovní portfolio →</a></div>
+  </div>
+  <div class="stack">
+    <button type="button" class="deck" id="deck" aria-label="Další lístek"></button>
+    <p class="hint" aria-live="polite">Klikni na lístek <b id="dn">1 / 4</b></p>
+  </div>
+</div>
+<div class="wrap"><div class="stats" id="stats"></div></div></section>
+
+<style>
+.agrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ph{aspect-ratio:4/5;border-radius:4px;position:relative;overflow:hidden;box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#o-mne h2{margin-bottom:24px}
+#o-mne p{margin:0 0 16px;max-width:66ch;font-size:17px}
+.tl{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tl li span{color:var(--mute);white-space:nowrap}
+@media(max-width:820px){.agrid{grid-template-columns:1fr}.ph{aspect-ratio:16/10;max-width:480px}}
+@media(max-width:480px){.tl li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band alt" id="o-mne"><div class="wrap agrid">
+  <div class="ph"><img src="foto.jpg" alt="Václav Géryk" width="660" height="824"></div>
+  <div>
+    <h2>O&nbsp;mně</h2>
+    <p>Ahoj, jmenuji se Vašek a&nbsp;studuji navazující magisterský program Informační studia a&nbsp;knihovnictví na Filozofické fakultě Masarykovy univerzity se specializací Design informačních služeb.</p>
+    <p>Bakalářský titul jsem získal na Fakultě informatiky a&nbsp;statistiky Vysoké školy ekonomické v&nbsp;Praze. Studium tam bylo užitečné, ale postupně jsem si uvědomil, že mi celou dobu chyběly humanitně zaměřené předměty. Rozhodl jsem se proto vyměnit školu i&nbsp;město a&nbsp;přihlásit se na KISK. Myslím, že to byla dobrá volba.</p>
+    <p>Hlavní motivací byla designová specializace a&nbsp;u&nbsp;ní jsem zůstal. Zároveň jsem naplno využil široký výběr volitelných předmětů na celé Masarykově univerzitě: kromě designu a&nbsp;uživatelského výzkumu jsem si zapisoval předměty o&nbsp;umělé inteligenci a&nbsp;moderních technologiích, které mě dlouhodobě zajímají, a&nbsp;na Fakultě informatiky také grafiku, fotografii a&nbsp;film.</p>
+    <p>V&nbsp;diplomové práci se věnuji uživatelské zkušenosti s&nbsp;AI chatboty v&nbsp;zákaznickém servisu a&nbsp;podpoře.</p>
+  </div>
+</div></section>
+
+
+<style>
+.shead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:22px;height:3px;margin-right:8px;vertical-align:4px}
+.legend i.pv{height:12px;width:12px;background:var(--ink);vertical-align:-1px}
+.study{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:32px}
+.study button{font:inherit;color:inherit;text-align:left;background:transparent;border:1px solid var(--line);border-radius:4px;padding:14px 18px;min-height:44px;cursor:pointer}
+.study button b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-size:18px}
+.study button span{color:var(--mute);font-size:14px}
+.study button[aria-pressed=true]{background:var(--card);border-color:var(--ink);box-shadow:inset 0 3px 0 var(--red)}
+.study button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.blk{margin-bottom:48px}
+.blk>h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:6px}
+.blk>p{color:var(--mute);margin:0 0 20px;max-width:66ch}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;font:600 14px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;padding:0 14px;min-height:44px;cursor:pointer;text-align:left;line-height:1.2}
+.tabs button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.tabs button[aria-selected=true]{background:var(--card);border-top:3px solid var(--red)}
+.tabs button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.sem{margin-bottom:36px}
+.sem h4{font-family:Archivo,sans-serif;font-size:18px;margin:0 0 14px}
+.sem h4 small{font-family:Inter,sans-serif;font-weight:400;color:var(--mute);font-size:14px;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:4px;padding:14px 16px 30px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:150px;transition:transform .15s,box-shadow .15s}
+.card.fi{border-top-color:var(--fi)}
+.card.pv{border:2px solid var(--ink);border-top:4px solid var(--red)}
+.card::after{content:"";position:absolute;left:50%;bottom:9px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px rgba(0,0,0,.4)}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.card .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.card .tag{background:var(--ink);color:var(--bg);font-weight:600;font-size:12px;border-radius:3px;padding:0 6px}
+.card strong{font-size:17px;line-height:1.3;font-weight:600}
+.card em{font-style:normal;font-size:13px;color:var(--mute);margin-top:auto}
+.card em.has{color:var(--ink);font-weight:600}
+.card em.has::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;vertical-align:1px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px 40px}
+.vsem{margin-bottom:28px}
+.vsem h4{font-family:Archivo,sans-serif;font-size:16px;padding-bottom:8px;border-bottom:2px solid var(--ink);margin:0 0 2px}
+.vsem h4 small{font-family:Inter,sans-serif;font-weight:400;color:var(--mute);font-size:14px;margin-left:8px}
+.vsem ul{list-style:none;margin:0;padding:0}
+.vsem li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.vsem li .code{color:var(--mute);font-size:13px;padding-top:2px}
+.thesis{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);padding:18px 20px;margin-top:8px;max-width:820px}
+.thesis small{color:var(--mute);font-size:13px}
+.thesis p{margin:4px 0 0;font-weight:600}
+@media(max-width:560px){.study{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="predmety"><div class="wrap">
+  <div class="shead">
+    <h2>Předměty a&nbsp;reflexe</h2>
+    <div class="legend"><span><i class="pv"></i>Povinný předmět</span><span><i style="background:var(--red)"></i>FF MU</span><span><i style="background:var(--fi)"></i>FI MU</span></div>
+  </div>
+  <div class="study" id="study">
+    <button type="button" data-v="mu" aria-pressed="true"><b>Mgr. · KISK FF MU</b><span>Informační studia a&nbsp;knihovnictví, Design informačních služeb</span></button>
+    <button type="button" data-v="vse" aria-pressed="false"><b>Bc. · FIS VŠE v&nbsp;Praze</b><span>Aplikovaná informatika, Informační média a&nbsp;služby</span></button>
+  </div>
+  <div id="mu">
+    <div class="blk">
+      <p>Všechny předměty, které jsem během magisterského studia absolvoval, rozdělené podle oblastí, kterým se věnuji. Po kliknutí na předmět se otevře moje reflexe: co mi předmět dal a&nbsp;jak to, co jsem se naučil, využívám dál. Povinné předměty jsou označené a&nbsp;chronologický přehled najdete v&nbsp;záložce „Po&nbsp;semestrech“.</p>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Oblasti"></div>
+      <div id="list"></div>
+    </div>
+  </div>
+  <div id="vse" hidden>
+    <div class="vgrid" id="vlist"></div>
+    <div class="thesis"><small>Bakalářská práce · obhájena 2022</small><p>Srovnání aktuálních frontendových frameworků a&nbsp;Vanilla JS a&nbsp;identifikace faktorů pro rozhodování o&nbsp;jejich užití</p><div class="btns"><a class="btn pri" href="https://vskp.vse.cz/86422_srovnani-aktualnich-frontendovych-frameworku-a-vanilla-js-a-identifikace-faktoru-pro-rozhodovani-o-jejich-uziti??page=1">Číst práci</a></div></div>
+  </div>
+</div></section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:28px}
+.post{display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.cover{aspect-ratio:3/2;border-radius:4px;overflow:hidden;background:var(--line);transition:transform .2s}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.post:hover .cover{transform:translateY(-3px)}
+.post:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.post time{font-size:13px;color:var(--mute);margin-top:16px}
+.post h3{font-size:clamp(19px,1.8vw,22px);font-stretch:100%;line-height:1.2;margin-top:6px}
+.post p{color:var(--mute);font-size:15px;margin:8px 0 0}
+@media(max-width:820px){.pgrid{grid-template-columns:1fr;max-width:520px}}
+</style>
+<section class="band" id="prispevky"><div class="wrap">
+  <h2>Vybrané příspěvky</h2>
+  <div class="pgrid">
+    <button type="button" class="post" data-post="clanek-ai"><div class="cover"><img src="img/cover-ai.jpg" alt="" loading="lazy"></div><time>31. 1. 2024</time><h3>Designový proces a&nbsp;umělá inteligence aneb budou vůbec ještě potřeba designéři a&nbsp;designérky?</h3><p>Esej do předmětu ISKM02 o&nbsp;tom, proč AI designéry nenahradí, ale může zúžit prostor pro juniory.</p></button>
+    <button type="button" class="post" data-post="clanek-kniha"><div class="cover"><img src="img/cover-kniha.jpg" alt="" loading="lazy"></div><time>31. 1. 2024</time><h3>Jaká je budoucnost knižního trhu ve 21. století v&nbsp;ČR?</h3><p>E-knihy, nové prodejní kanály a&nbsp;audioknihy namluvené AI vedle tištěné knihy.</p></button>
+    <button type="button" class="post" data-post="clanek-vyzvy"><div class="cover"><img src="img/cover-vyzvy.jpg" alt="" loading="lazy"></div><time>14. 1. 2024</time><h3>Kreativní výzvy na KISKu – podzim 2023</h3><p>Storyboard z&nbsp;AI generátoru, nové využití brownfieldu Malá Amerika a&nbsp;trendy v&nbsp;podcastech.</p></button>
+  </div>
+</div></section>
+
+</main>
+
+<main id="v-prace" hidden>
+
+<style>
+.phero{padding:clamp(40px,6vw,88px) 0 clamp(28px,4vw,48px)}
+.phero h1{font-size:clamp(36px,5vw,58px)}
+.phero p{font-size:17px;max-width:70ch;color:var(--mute);margin:20px 0 0}
+.jobs{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
+.jobs>li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.jobs .when{color:var(--mute);font-size:14px}
+.jobs h3{font-size:20px;font-stretch:100%;line-height:1.25}
+.jobs .org{color:var(--mute);font-size:15px;margin-top:4px}
+.jobs ul{margin:10px 0 0;padding-left:18px}
+.jobs ul li{margin-bottom:6px}
+@media(max-width:720px){.jobs>li{grid-template-columns:1fr}}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:28px;border-top:2px solid var(--ink)}
+.skills div{padding:16px 0;border-bottom:1px solid var(--line)}
+.skills b{display:block;font-size:15px;margin-bottom:4px}
+.skills span{color:var(--mute);font-size:15px}
+@media(max-width:720px){.skills{grid-template-columns:1fr}}
+</style>
+<section class="phero" id="prace"><div class="wrap">
+  <h1>Pracovní portfolio</h1>
+  <p>Přehled mých pracovních a odborných zkušeností, znalostí a dovedností. Tato část doplňuje studijní portfolio o to, co dělám mimo výuku: tutorskou a produkční práci, organizaci akcí a dobrovolnictví.</p>
+  <div class="btns"><a class="btn" href="#studium" data-go="studium">← Studijní portfolio</a></div>
+</div></section>
+
+<section class="band alt" id="zkusenosti"><div class="wrap">
+  <h2>Vybrané pracovní a&nbsp;odborné zkušenosti</h2>
+  <ul class="jobs">
+    <li><div class="when">02/2026 – dosud</div><div><h3>Tutor</h3><div class="org">Katedra informačních studií a&nbsp;knihovnictví, FF MU</div><ul>
+      <li>Spolupráce na přípravě a&nbsp;realizaci online kurzu celoživotního vzdělávání „AI v&nbsp;praxi: Od nápadu k&nbsp;prototypu“ zaměřeného na designové myšlení a&nbsp;praktickou aplikaci AI (cca 60 účastníků).</li>
+      <li>Tvorba výukových materiálů v&nbsp;interaktivní osnově IS MU a&nbsp;správa obsahu v&nbsp;CMS Umbraco.</li>
+      <li>Návrh a&nbsp;prototyp AI asistenta (LibreChat, model Claude) pro diskusi studujících nad jejich projekty. Rychlé prototypování dalších výukových nástrojů pomocí AI. Tvorba AI skills, které zefektivňují opakované úkoly.</li>
+      <li>Konzultace studentských projektů, zpětná vazba a&nbsp;komunikace se studujícími (MS Teams, e-mail).</li>
+    </ul></div></li>
+    <li><div class="when">02/2025 – dosud</div><div><h3>Asistent produkce</h3><div class="org">Co.Labs Brno</div><ul>
+      <li>Koordinace průběhu kulturních a&nbsp;komunitních akcí a&nbsp;dodržování harmonogramu.</li>
+      <li>Komunikace s&nbsp;účinkujícími a&nbsp;produkčním týmem, odbavení návštěvníků a&nbsp;péče o&nbsp;hosty.</li>
+    </ul></div></li>
+    <li><div class="when">02/2024 – dosud</div><div><h3>Tutor a&nbsp;mentor, laboratoř LEMMA a&nbsp;Filmový festival FI MU</h3><div class="org">Fakulta informatiky MU</div><ul>
+      <li>Tutoring a&nbsp;podpora výuky v&nbsp;předmětu PV110 Základy filmové řeči.</li>
+      <li>Hodnocení námětů, literárních a&nbsp;technických scénářů. Správa studijních materiálů a&nbsp;interaktivní osnovy v&nbsp;IS MU.</li>
+      <li>Spolupráce na vývoji předmětů v&nbsp;rámci laboratoře LEMMA.</li>
+      <li>Spoluvedení organizačního týmu festivalu (2026, přibližně 1 000 diváků): plánování akce, facilitace týmových porad, zajišťování partnerů a&nbsp;sponzorů z&nbsp;řad firem a&nbsp;veřejných institucí, grantů a&nbsp;záštit.</li>
+      <li>Vedení PR týmu (2025): propagace festivalu, správa sociálních sítí, tvorba textů a&nbsp;grafiky.</li>
+    </ul></div></li>
+    <li><div class="when">01/2023 – 05/2023</div><div><h3>Technik zpracování postupů</h3><div class="org">Lojza-tech, Brno</div><ul>
+      <li>Programování technických průvodců, například pro revize kotlů nebo výrobní provozy, a&nbsp;tvorba návodů.</li>
+      <li>Jednání s&nbsp;klienty a&nbsp;technická podpora.</li>
+    </ul></div></li>
+  </ul>
+</div></section>
+
+<section class="band" id="dovednosti"><div class="wrap">
+  <h2>Znalosti a&nbsp;dovednosti</h2>
+  <div class="skills">
+    <div><b>Design a&nbsp;výzkum</b><span>designové myšlení, design služeb, uživatelský výzkum (dotazníky, rozhovory, eye-tracking), uživatelské testování, wireframing, interakční design a&nbsp;návrh uživatelského rozhraní (UI), přístupnost (accessibility), Figma, Miro, Adobe Illustrator, Photoshop.</span></div>
+    <div><b>Vzdělávací technologie</b><span>znalost IS MU v&nbsp;roli Učitel (tvorba interaktivních osnov, poznámkové bloky...), MS Office, MS Teams, Zoom, Miro, Notion, CMS Umbraco, využití VR headsetu ve výuce, tvorba portfolií (WordPress, prototypování s&nbsp;AI).</span></div>
+    <div><b>AI</b><span>využití AI a&nbsp;automatizací ve vzdělávání, tvorba vlastních Claude a&nbsp;Gemini skills, využívání univerzitních AI nástrojů (Copilot, NotebookLM), nasazení vlastního AI prostředí (LibreChat).</span></div>
+    <div><b>Programování a&nbsp;vývojové nástroje</b><span>HTML, CSS, JavaScript, Python, GitLab, Railway, v0 by Vercel</span></div>
+    <div><b>Jazyky</b><span>čeština – rodilý mluvčí, angličtina – B2 (FCE), ruština – B1</span></div>
+    <div><b>Certifikáty</b><span>Elements of AI: Introduction to AI (University of Helsinki, 2026), Google Digital Garage (2022)</span></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="dalsi"><div class="wrap">
+  <h2>Další zkušenosti a&nbsp;dobrovolnictví</h2>
+  <ul class="jobs">
+    <li><div class="when">2024 – 2025</div><div><h3>Fotograf na univerzitních akcích</h3><div class="org">Masarykova univerzita</div><ul>
+      <li>Zimní škola KISK 2025: fotodokumentace akce a&nbsp;postprodukce.</li>
+      <li>Předškolovák 2024, 2025: fotodokumentace univerzitní akce pro budoucí studující a&nbsp;postprodukce.</li>
+    </ul></div></li>
+    <li><div class="when">2024 – 2025</div><div><h3>Dobrovolník</h3><div class="org">Festival televizních a&nbsp;online seriálů Serial Killer, Brno</div><ul>
+      <li>Informační a&nbsp;organizační podpora návštěvníků a&nbsp;podpora produkce.</li>
+    </ul></div></li>
+  </ul>
+</div></section>
+
+</main>
+
+<style>
+dialog{max-width:min(760px,94vw);width:100%;max-height:88vh;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:4px;background:var(--card);color:var(--ink);padding:0}
+dialog.fi{border-top-color:var(--fi)}
+dialog::backdrop{background:rgba(10,12,14,.55)}
+.dl{padding:clamp(20px,4vw,40px)}
+.dl .top{font-size:13px;color:var(--mute)}
+.dl h3{font-size:clamp(24px,3vw,32px);margin:8px 0 18px}
+.dl p{margin:0 0 14px;max-width:66ch}
+.dl figure{margin:18px 0}
+.dl figure img{max-width:100%;height:auto;border-radius:4px;display:block}
+.dl figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.dl .x{position:sticky;top:0;float:right;margin:-8px -8px 0 0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<dialog id="dlg"><div class="dl" id="dlBody"></div></dialog>
+
+<style>
+footer{background:var(--ink);color:var(--bg);padding:clamp(44px,6vw,80px) 0 32px}
+footer h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:22px}
+footer .btn{border-color:color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg)}
+footer .btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+footer .cp{opacity:.6;font-size:13px;margin-top:40px}
+</style>
+<footer id="kontakt"><div class="wrap">
+  <h2>Napište mi.</h2>
+  <div class="btns">
+    <a class="btn pri" href="https://www.linkedin.com/in/v%C3%A1clav-g%C3%A9ryk/">LinkedIn</a>
+    <a class="btn" href="mailto:vageryk@gmail.com">vageryk@gmail.com</a>
+  </div>
+  <p class="cp">© 2026 Václav Géryk</p>
+</div></footer>
+
+<script src="reflexe.js"></script>
+<script>
+{
+const R=window.R||{};
+const KREDITY=186; // získané kredity z ISu, aktualizuj ručně
+// === PŘEDMĚTY – p:1 povinný (A), t: oblast, f: fakulta, h:1 skrýt, st: vlastní stav, d:1 dlouhodobý projekt
+// Reflexe se berou z reflexe.js podle kódu předmětu.
+const OBL={design:'Design a UX',ai:'AI a technologie',iv:'Informační věda a knihovnictví',dp:'Diplomová práce',graf:'Grafika',film:'Fotografie a film'};
+const S=[
+ {k:'ISKM01',s:[1],n:'Informační vědy',p:1,t:'iv',f:'ff'},
+ {k:'ISKM02',s:[1],n:'Design informačních služeb, rozhraní a interakcí',p:1,t:'design',f:'ff'},
+ {k:'ISKM03',s:[1],n:'Literatura, knihovní procesy a trh',p:1,t:'iv',f:'ff'},
+ {k:'ISKM04',s:[1,2],n:'Seminář k diplomové práci I: Východiska a metodologie',p:1,t:'dp',f:'ff'},
+ {k:'ISKM05',s:[3],n:'Informační politika a management',p:1,t:'iv',f:'ff'},
+ {k:'ISKM06',s:[2],n:'Učící se společnost',p:1,t:'iv',f:'ff'},
+ {k:'ISKM07',s:[2],n:'Literatura, kultura a humanitní vědy',p:1,t:'iv',f:'ff'},
+ {k:'ISKM08',s:[3],n:'Seminář k diplomové práci II: Struktura projektu',p:1,t:'dp',f:'ff'},
+ {k:'ISKM09',s:[2],n:'Angličtina pro informační studia a knihovnictví',p:1,t:'iv',f:'ff'},
+ {k:'ISKM10',s:[2],n:'Informační chování',p:1,t:'iv',f:'ff'},
+ {k:'ISKM11',s:[3],n:'Společnost, technologie a kulturní areál',p:1,t:'iv',f:'ff'},
+ {k:'ISKM12',s:[5],n:'Organizace vědění',p:1,t:'iv',f:'ff'},
+ {k:'ISKM13',s:[4],n:'Seminář k diplomové práci III: Tvorba textu',p:1,t:'dp',f:'ff'},
+ {k:'ISKM14',s:[6],n:'Seminář k diplomové práci IV: Finalizace textu',p:1,t:'dp',f:'ff'},
+ {k:'ISKM15',s:[7],n:'Diplomová práce',p:1,t:'dp',f:'ff',st:'Odevzdáno'},
+ {k:'ISKM16',s:[7],n:'Státní závěrečná zkouška',p:1,t:'dp',f:'ff',st:'Leden 2027'},
+ {k:'ISKM46',s:[2],n:'Interakce člověk-počítač',t:'design',f:'ff'},
+ {k:'ISKM65',s:[3],n:'Uživatelský výzkum',t:'design',f:'ff'},
+ {k:'HUMB006',s:[2],n:'Eye-tracking v sociálních a humanitních vědách',t:'design',f:'ff'},
+ {k:'ISKM48',s:[4],n:'Service design workshop',t:'design',f:'ff'},
+ {k:'ISKM54',s:[4],n:'Digitální design bez bariér',t:'design',f:'ff'},
+ {k:'ISKM69',s:[4],n:'Design v souvislostech',t:'design',f:'ff'},
+ {k:'ISKM82',s:[3],n:'Systémové myšlení a design',t:'design',f:'ff'},
+ {k:'ISKM85',s:[4],n:'Design, systémy a krize: od klimatu ke společenským výzvám',t:'design',f:'ff'},
+ {k:'DESB43',s:[4],n:'Design Management & Leadership MasterClass',t:'design',f:'ff'},
+ {k:'ISKM91',s:[3],n:'Úvod do facilitace',t:'design',f:'ff'},
+ {k:'PV267',s:[6],n:'Graphic Design for Web',t:'design',f:'fi'},
+ {k:'DESB80',s:[2],n:'Úvod do prompt engineeringu',t:'ai',f:'ff'},
+ {k:'ISKB82',s:[4],n:'AI v praxi: Dovednosti pro budoucnost a lepší služby',t:'ai',f:'ff'},
+ {k:'AI001',s:[5],n:'Elements of AI',t:'ai',f:'ff'},
+ {k:'AI004',s:[5],n:'Blok AI expertů',t:'ai',f:'ff'},
+ {k:'ISKERA03',s:[5],n:'Introduction to Virtual Reality: Theory and Practice',t:'ai',f:'ff'},
+ {k:'IB113',s:[1],n:'Úvod do programování a algoritmizace',t:'ai',f:'fi'},
+ {k:'PB016',s:[3],n:'Úvod do umělé inteligence',t:'ai',f:'fi',h:1},
+ {k:'ISKM29',s:[6],n:'Blok expertů',t:'iv',f:'ff'},
+ {k:'ISKB81',s:[4],n:'Zimní škola: překračování hranic',t:'iv',f:'ff'},
+ {k:'PV078',s:[4],n:'Graphic Design I',t:'graf',f:'fi'},
+ {k:'PV083',s:[5],n:'Graphic Design II',t:'graf',f:'fi'},
+ {k:'PV084',s:[5],n:'Písmo I',t:'graf',f:'fi',h:1},
+ {k:'VV039',s:[6],n:'Výtvarný plenér',t:'graf',f:'fi'},
+ {k:'PV156',s:[3],n:'Digital Photography',t:'film',f:'fi'},
+ {k:'VV033',s:[5],n:'Fotografie – práce se světlem a povrchy',t:'film',f:'fi'},
+ {k:'VV042',s:[6],n:'Historické proměny fotografie',t:'film',f:'fi'},
+ {k:'PV110',s:[1],n:'Základy filmové řeči',t:'film',f:'fi'},
+ {k:'PV113',s:[2],n:'Produkce audiovizuálního díla',t:'film',f:'fi'},
+ {k:'PV174',s:[2,3,4,5,6],n:'Laboratoř elektronických a multimediálních aplikací (LEMMA)',t:'film',f:'fi',d:1}
+].filter(x=>!x.h);
+const POST={'clanek-ai':['Designový proces a umělá inteligence aneb budou vůbec ještě potřeba designéři a designérky?','Esej'],'clanek-kniha':['Jaká je budoucnost knižního trhu ve 21. století v ČR?','Odborné pojednání · ISKM03'],'clanek-vyzvy':['Kreativní výzvy na KISKu – podzim 2023','Kreativní výzvy · ISKM03']};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const has=x=>!!R[x.k];
+const stTxt=x=>has(x)?'Číst reflexi':(x.st||'Reflexe se připravuje');
+
+// --- statistiky
+document.getElementById('stats').innerHTML=[[S.length,'předmětů'],[KREDITY,'kreditů ECTS'],[S.filter(x=>x.f==='ff').length,'předmětů na FF MU'],[S.filter(x=>x.f==='fi').length,'předmětů na FI MU']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
+
+// --- karty předmětů
+function card(x){
+  return `<button type="button" class="card ${x.f}${x.p?' pv':''}" data-k="${esc(x.k)}"><span class="top"><span class="code">${esc(x.k)}</span>${x.p?'<span class="tag">Povinný</span>':`<span>${x.f==='fi'?'FI':'FF'}${x.d?' · dlouhodobý projekt':''}</span>`}</span><strong>${esc(x.n)}</strong><em class="${has(x)?'has':''}">${esc(stTxt(x))}</em></button>`;
+}
+const obl=Object.keys(OBL),SEMN=[1,2,3,4,5,6,7];
+let cur='all';
+const tabs=document.getElementById('tabs'),list=document.getElementById('list');
+function drawTabs(){tabs.innerHTML=[['all','Vše',S.length+' předmětů'],['sem','Po semestrech',SEMN.length+' semestrů'],...obl.map(o=>[o,OBL[o],S.filter(x=>x.t===o).length+' předmětů'])].map(([v,a,b])=>`<button type="button" role="tab" data-v="${v}" aria-selected="${cur===v}">${a}<small>${b}</small></button>`).join('')}
+const sortP=a=>a.slice().sort((x,y)=>(y.p||0)-(x.p||0));
+function group(title,it){return it.length?`<div class="sem"><h4>${title}<small>${it.length}</small></h4><div class="grid">${it.map(card).join('')}</div></div>`:''}
+function drawList(){
+  if(cur==='sem'){list.innerHTML=SEMN.map(n=>group(n+'. semestr',sortP(S.filter(x=>x.s.includes(n))))).join('');return}
+  list.innerHTML=(cur==='all'?obl:[cur]).map(o=>group(OBL[o],sortP(S.filter(x=>x.t===o)))).join('');
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.v;drawTabs();drawList()});
+drawTabs();drawList();
+
+// --- dialog: reflexe a články
+const dlg=document.getElementById('dlg'),body=document.getElementById('dlBody');
+function show(top,title,html,cls){
+  dlg.className=cls||'';
+  body.innerHTML=`<button type="button" class="x" id="cls" aria-label="Zavřít">×</button><div class="top">${top}</div><h3>${esc(title)}</h3>${html}`;
+  try{if(!dlg.open)dlg.showModal()}catch(e){dlg.setAttribute('open','')}
+  dlg.scrollTop=0;body.parentElement.scrollTop=0;
+}
+function openSubj(k){
+  const x=S.find(y=>y.k===k);if(!x)return;const r=R[k];
+  const meta=`<span class="code">${esc(x.k)}</span> · ${x.p?'povinný předmět · ':''}${OBL[x.t]} · ${x.f==='fi'?'FI MU':'FF MU'}${r?' · '+esc(r.d):''}`;
+  show(meta,x.n,r?r.h:`<p>${x.st?esc(x.st)+'.':'Reflexi k tomuto předmětu teprve připravuji.'}</p>`,x.f);
+}
+function openPost(id){const r=R[id],p=POST[id];if(!r||!p)return;show(`${esc(p[1])} · ${esc(r.d)}`,p[0],r.h,'')}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.card');if(c){openSubj(c.dataset.k);return}
+  const p=e.target.closest('[data-post]');if(p){e.preventDefault();openPost(p.dataset.post);return}
+  if(e.target.id==='cls'||e.target===dlg)dlg.close();
+});
+
+// --- lístky v úvodu
+const L=[
+ `<div class="sig"><span class="code">KISK / NMgr</span><span class="code">FF MU</span></div><h3>Géryk, Václav</h3><dl><dt>Obor</dt><dd>Informační studia a knihovnictví (jednooborové)</dd><dt>Specializace</dt><dd>Design informačních služeb</dd><dt>DP</dt><dd>Uživatelská zkušenost s AI chatboty v zákaznickém servisu a podpoře</dd></dl>`,
+ `<div class="sig"><span class="code">PRAXE</span><span class="code">TUTOR</span></div><h3>Tutorská praxe</h3><dl><dt>KISK FF MU</dt><dd>od 2026 · online kurz CŽV „AI v praxi: Od nápadu k prototypu“ (cca 60 účastníků)</dd><dt>FI MU</dt><dd>od 2024 · tutor PV110 Základy filmové řeči, laboratoř LEMMA</dd></dl>`,
+ `<div class="sig"><span class="code">ZÁJMY</span><span class="code">DESIGN · AI</span></div><h3>Čemu se věnuji</h3><ul><li>Design služeb</li><li>Uživatelský výzkum</li><li>AI prototypování</li><li>Grafický design</li><li>Fotografie</li><li>Film</li></ul>`,
+ `<div class="sig"><span class="code">KONTAKT</span><span class="code">Brno</span></div><h3>Napište mi</h3><dl><dt>E-mail</dt><dd>vageryk@gmail.com</dd><dt>LinkedIn</dt><dd>Václav Géryk</dd></dl>`
+];
+const deck=document.getElementById('deck'),dn=document.getElementById('dn');
+deck.innerHTML=L.map((h,i)=>`<div class="lc p${Math.min(i,3)}">${h}</div>`).join('');
+let order=[...deck.children],busy=false,pos=0;
+const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+deck.addEventListener('click',()=>{
+  if(busy)return;busy=true;
+  const top=order.shift();order.push(top);top.className='lc out';
+  order.forEach((c,i)=>{if(i<order.length-1)c.className='lc p'+Math.min(i,3)});
+  pos=(pos+1)%L.length;dn.textContent=(pos+1)+' / '+L.length;
+  setTimeout(()=>{top.className='lc p3';busy=false},red?0:380);
+});
+
+// --- bakalář VŠE
+const VSEM=[
+ ['1. semestr','zima 2019/20',[['2AJ211','Angličtina pro ekonomická studia 1 (B2/C1)'],['4IZ151','Elektronické dokumenty'],['3MG216','Základy marketingu pro informatiky a statistiky'],['4IZ152','Prezentační techniky a dovednosti'],['2PR101','Právo'],['4IZ110','Informační a komunikační technologie']]],
+ ['2. semestr','léto 2019/20',[['4IZ159','Obchodní a firemní informace'],['4MM101','Matematika pro ekonomy'],['4IZ156','Organizace znalostí'],['4IZ153','Teorie a praxe týmové práce'],['2AJ212','Angličtina pro ekonomická studia 2 (B2/C1)'],['4IT101','Programování v Javě'],['4IZ154','Informace a společnost']]],
+ ['3. semestr','zima 2020/21',[['2AJ307','Příprava na BEC Vantage 1 (B2)'],['4IZ155','Informační architektura'],['4IZ157','Rešeršní strategie a systémy'],['4IT360','Příprava grafických dat pro aplikace IS'],['1FP201','Finance podniku'],['4ST201','Statistika'],['4IT218','Databáze'],['4IZ268','Webové technologie']]],
+ ['4. semestr','léto 2020/21',[['TVSFKT','Funkční kruhový trénink'],['4SA322','Úvod do řízení projektů'],['4IZ238','XML – Teorie a praxe značkovacích jazyků'],['3MI101','Ekonomie 1'],['4IZ158','Digitální knihovny a archivy'],['2PR323','Autorské právo a průmyslové vlastnictví']]],
+ ['5. semestr','zima 2021/22',[['4SA220','Web 2.0 a sociální sítě (v angličtině)'],['TVSTAI','Tai-či'],['4IZ160','Integrace informačních zdrojů'],['4IZ260','Úvod do datové analytiky'],['4SA526','Nová média a sociální sítě (v angličtině)'],['3SG201','Strategická analýza pro informatiky a statistiky'],['4SA313','Bezpečnost informačních systémů'],['1FU201','Účetnictví I.']]],
+ ['6. semestr','léto 2021/22',[['3MG328','Základy marketingu na internetu'],['3PS443','Psychologie kreativity'],['4ME301','Sémiotika multimédií'],['2AJ308','Příprava na BEC Vantage 2 (B2)'],['4IZ278','Webové aplikace'],['IMES','Státní zkouška: Informační média a služby']]]
+];
+document.getElementById('vlist').innerHTML=VSEM.map(([t,d,c])=>`<div class="vsem"><h4>${t}<small>${d}</small></h4><ul>${c.map(([k,n])=>`<li><span class="code">${esc(k)}</span><span>${esc(n)}</span></li>`).join('')}</ul></div>`).join('');
+const study=document.getElementById('study'),muBox=document.getElementById('mu'),vseBox=document.getElementById('vse');
+function setStudy(v){for(const b of study.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===v);muBox.hidden=v!=='mu';vseBox.hidden=v!=='vse'}
+study.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStudy(b.dataset.v)});
+
+// --- přepínání Studium / Práce
+const V={studium:document.getElementById('v-studium'),prace:document.getElementById('v-prace')};
+const NAV={studium:[['o-mne','O mně'],['predmety','Předměty'],['prispevky','Příspěvky']],prace:[['zkusenosti','Zkušenosti'],['dovednosti','Dovednosti'],['dalsi','Další zkušenosti']]};
+const nav=document.getElementById('nav');
+let view='studium';
+function setView(v,scroll){
+  view=v;for(const k in V)V[k].hidden=k!==v;
+  for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',b.dataset.view===v);
+  nav.innerHTML=NAV[v].map(([id,l])=>`<a href="#${id}">${l}</a>`).join('')+'<a href="#kontakt">Kontakt</a>';
+  if(scroll)window.scrollTo(0,0);
+}
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setView(b.dataset.view,true);try{history.replaceState(null,'','#'+b.dataset.view)}catch(err){}});
+function fromHash(){
+  const h=location.hash.slice(1);if(!h)return;
+  if(h==='bakalar'){setView('studium');setStudy('vse');document.getElementById('predmety').scrollIntoView();return}
+  if(h in R&&POST[h]){openPost(h);return}
+  const el=document.getElementById(h);if(!el)return;
+  const v=V.prace.contains(el)?'prace':V.studium.contains(el)?'studium':view;
+  if(v!==view)setView(v);
+  if(h!=='studium'&&h!=='prace')el.scrollIntoView();else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',fromHash);
+setView('studium');fromHash();
+}
+</script>
+</body>
+</html>
