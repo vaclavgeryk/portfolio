@@ -53,7 +53,7 @@ nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
 @media(max-width:760px){nav{display:none}}
 </style>
 <header><div class="wrap">
-  <a class="logo" href="#studium"><i></i>Václav Géryk</a>
+  <a class="logo" href="./" data-go="studium"><i></i>Václav Géryk</a>
   <div class="hr">
     <nav id="nav"></nav>
     <div class="seg" role="group" aria-label="Část portfolia">
@@ -103,7 +103,7 @@ nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
 <section class="hero" id="studium"><div class="wrap hgrid">
   <div>
     <h1>Václav Géryk<span>Student KISK, design informačních služeb</span></h1>
-    <p>Studijní portfolio z&nbsp;jednooborového navazujícího magisterského studia na Filozofické fakultě Masarykovy univerzity. Kdo jsem, proč studuji KISK, co si z&nbsp;předmětů odnáším a&nbsp;kam směřuji.</p>
+    <p>Studijní portfolio navazujícího magisterského studia na Filozofické fakultě Masarykovy univerzity. Kdo jsem, proč studuji KISK, co si z&nbsp;předmětů odnáším a&nbsp;kam směřuji.</p>
     <div class="btns"><a class="btn pri" href="#predmety">Předměty a&nbsp;reflexe</a><a class="btn" href="#prace" data-go="prace">Pracovní portfolio →</a></div>
   </div>
   <div class="stack">
@@ -122,15 +122,15 @@ nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
 .tl{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
 .tl li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .tl li span{color:var(--mute);white-space:nowrap}
-@media(max-width:820px){.agrid{grid-template-columns:1fr}.ph{aspect-ratio:16/10;max-width:480px}}
+@media(max-width:820px){.agrid{grid-template-columns:1fr}.ph{aspect-ratio:1/1;max-width:420px}.ph img{object-position:50% 12%}}
 @media(max-width:480px){.tl li{grid-template-columns:1fr;gap:2px}}
 </style>
 <section class="band alt" id="o-mne"><div class="wrap agrid">
   <div class="ph"><img src="foto.jpg" alt="Václav Géryk" width="660" height="824"></div>
   <div>
     <h2>O&nbsp;mně</h2>
-        <p>Ahoj, jmenuji se Vašek a&nbsp;studuji navazující magisterský program Informační studia a&nbsp;knihovnictví na Filozofické fakultě Masarykovy univerzity se specializací Design informačních služeb.</p>
-    <p>Bakalářský titul jsem získal na Fakultě informatiky a&nbsp;statistiky Vysoké školy ekonomické v&nbsp;Praze. Studium tam bylo užitečné, ale postupně jsem si uvědomil, že mi celou dobu chyběly humanitně zaměřené předměty. Rozhodl jsem se proto vyměnit školu i&nbsp;město a&nbsp;přihlásit se na KISK. A&nbsp;myslím, že to byla dobrá volba :)</p>
+    <p>Ahoj, jmenuji se Vašek a&nbsp;studuji navazující magisterský program Informační studia a&nbsp;knihovnictví na Filozofické fakultě Masarykovy univerzity se specializací Design informačních služeb.</p>
+    <p>Bakalářský titul jsem získal na Fakultě informatiky a&nbsp;statistiky Vysoké školy ekonomické v&nbsp;Praze z&nbsp;programu Aplikovaná informatika. Studium tam bylo užitečné, ale postupně jsem si uvědomil, že mi celou dobu chyběly humanitně zaměřené předměty. Rozhodl jsem se proto vyměnit školu i&nbsp;město a&nbsp;přihlásit se na KISK. A&nbsp;myslím, že to byla dobrá volba :)</p>
     <p>Hlavní motivací byla designová specializace a&nbsp;u&nbsp;ní jsem zůstal. Zároveň jsem naplno využil široký výběr volitelných předmětů na celé Masarykově univerzitě: kromě designu a&nbsp;uživatelského výzkumu jsem si zapisoval předměty zaměřené na grafiku, umělou inteligenci a&nbsp;také fotografii a&nbsp;film.</p>
   </div>
 </div></section>
@@ -183,6 +183,18 @@ nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
 .thesis p{margin:4px 0 0;font-weight:600}
 @media(max-width:560px){.study{grid-template-columns:1fr}}
 </style>
+<section class="band" id="cesta"><div class="wrap">
+  <div class="cesta">
+    <h2>Cesta studiem</h2>
+    <p class="lead">Plán a očekávání z&nbsp;prvního semestru a ohlédnutí za studiem.</p>
+    <div class="cgrid">
+      <button type="button" class="cc" data-post="plan-1sem"><time>1.&nbsp;semestr · podzim 2023</time><h3>Plán a očekávání od studia</h3><p>Kdo jsem, proč jsem šel na KISK a kam jsem chtěl studiem směřovat.</p></button>
+      <button type="button" class="cc" data-post="ohlednuti"><time>poslední semestr · prosinec 2026</time><h3>Ohlédnutí za studiem</h3><p>Jak se moje cesta lišila od plánu, které předměty mě ovlivnily nejvíc a kam směřuji.</p></button>
+    </div>
+  
+  </div>
+</div></section>
+
 <section class="band alt" id="predmety"><div class="wrap">
   <div class="shead">
     <h2>Předměty a&nbsp;reflexe</h2>
@@ -206,6 +218,27 @@ nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
 </div></section>
 
 <style>
+.pgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(16px,2.4vw,32px);margin-top:28px}
+.prj{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.prj .th{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#000;transition:transform .2s}
+.prj .th img{width:100%;height:100%;object-fit:cover;display:block}
+.prj .th.v::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l9 6-9 6z' fill='%23fff'/%3E%3C/svg%3E") center/26px no-repeat;transition:background-color .2s}
+.prj .th:hover{transform:translateY(-3px)}
+.prj .th.v:hover::after{background-color:var(--red)}
+.prj .th:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.prj .k{font-size:13px;color:var(--mute);margin-top:14px}
+.prj h3{font-size:21px;font-stretch:100%;margin:4px 0 6px;line-height:1.2}
+.prj p{margin:0 0 6px;color:var(--mute);font-size:15px}
+.prj .role{color:var(--ink);font-weight:600;font-size:14px}
+.prj .btns{margin-top:14px}
+</style>
+<section class="band" id="projekty"><div class="wrap">
+  <h2>Vybrané projekty a tvorba</h2>
+  <p class="lead">Projekty, na kterých jsem se během studia podílel.</p>
+  <div class="pgrid2" id="prj"></div>
+</div></section>
+
+<style>
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:28px}
 .post{display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .cover{aspect-ratio:3/2;border-radius:4px;overflow:hidden;background:var(--line);transition:transform .2s}
@@ -215,14 +248,48 @@ nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
 .post time{font-size:13px;color:var(--mute);margin-top:16px}
 .post h3{font-size:clamp(19px,1.8vw,22px);font-stretch:100%;line-height:1.2;margin-top:6px}
 .post p{color:var(--mute);font-size:15px;margin:8px 0 0}
+.more{margin-top:28px;font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:999px;padding:11px 22px;cursor:pointer;transition:background .2s,color .2s}
+.more:hover{background:var(--ink);color:var(--bg)}
+.car-track{--g:clamp(16px,2.4vw,32px);display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*var(--g))/3);gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-top:28px;align-items:start;padding-bottom:4px}
+.car-track::-webkit-scrollbar{display:none}
+.car-track>*{scroll-snap-align:start;min-width:0}
+.car-nav{display:flex;align-items:center;gap:12px;margin-top:22px}
+.car-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:18px;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.car-nav button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.car-nav button:disabled{opacity:.28;cursor:default}
+.car-nav .cnt{font-size:14px;color:var(--mute);margin-left:6px;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.car-track{grid-auto-columns:calc((100% - var(--g))/2)}}
+@media(max-width:560px){.car-track{grid-auto-columns:86%}}
+.band#cesta{padding:clamp(32px,4vw,64px) 0}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2.4vw,32px);margin-top:28px}
+.cc{display:block;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:4px;padding:22px 24px}
+button.cc{cursor:pointer;transition:transform .2s}button.cc:hover{transform:translateY(-3px)}
+.cc time{font-size:13px;color:var(--mute)}.cc h3{font-size:clamp(19px,1.8vw,22px);font-stretch:100%;margin:8px 0 6px;line-height:1.2}.cc p{margin:0;color:var(--mute);font-size:15px}
+.cc.soon{border-top-color:var(--line);opacity:.8}
+.tl{text-decoration:underline;text-underline-offset:3px}
+.dl h4{font-size:19px;margin:26px 0 10px}
+.dl ul,.dl ol{margin:0 0 14px;padding-left:22px;max-width:66ch}.dl li{margin:0 0 6px}
+.dl blockquote{margin:0 0 14px;padding-left:16px;border-left:3px solid var(--red);color:var(--mute);max-width:66ch}
+.dl pre{overflow:auto;background:var(--line);padding:12px;border-radius:4px;font-size:13px}
+.dl p a{text-decoration:underline;text-underline-offset:3px;word-break:break-word}
 @media(max-width:820px){.pgrid{grid-template-columns:1fr;max-width:520px}}
 </style>
-<section class="band" id="prispevky"><div class="wrap">
+<section class="band alt" id="prispevky"><div class="wrap">
   <h2>Vybrané příspěvky</h2>
-  <div class="pgrid">
-    <button type="button" class="post" data-post="clanek-ai"><div class="cover"><img src="img/cover-ai.jpg" alt="" loading="lazy"></div><time>31. 1. 2024</time><h3>Designový proces a&nbsp;umělá inteligence aneb budou vůbec ještě potřeba designéři a&nbsp;designérky?</h3><p>Esej do předmětu ISKM02 o&nbsp;tom, proč AI designéry nenahradí, ale může zúžit prostor pro juniory.</p></button>
-    <button type="button" class="post" data-post="clanek-kniha"><div class="cover"><img src="img/cover-kniha.jpg" alt="" loading="lazy"></div><time>31. 1. 2024</time><h3>Jaká je budoucnost knižního trhu ve 21. století v&nbsp;ČR?</h3><p>E-knihy, nové prodejní kanály a&nbsp;audioknihy namluvené AI vedle tištěné knihy.</p></button>
-    <button type="button" class="post" data-post="clanek-vyzvy"><div class="cover"><img src="img/cover-vyzvy.jpg" alt="" loading="lazy"></div><time>14. 1. 2024</time><h3>Kreativní výzvy na KISKu – podzim 2023</h3><p>Storyboard z&nbsp;AI generátoru, nové využití brownfieldu Malá Amerika a&nbsp;trendy v&nbsp;podcastech.</p></button>
+  <p class="lead">Eseje z&nbsp;předmětů a&nbsp;články, které píšu také na <a class="tl" href="https://medium.com/@geryk" target="_blank" rel="noopener">Medium</a>.</p>
+  <div class="pgrid" id="pgrid">
+    <button type="button" class="post" data-post="med-romportl"><div class="cover"><img src="img/med-romportl-1.jpg" alt="" loading="lazy"></div><time>15.&nbsp;12.&nbsp;2025</time><h3>Pohled Jana Romportla na exponenciální růst, rizika umělé inteligence a&nbsp;na to, proč bychom měli začít řešit bezpečnost AI</h3><p>Když se řekne „expert na AI“, mnoho lidí si dnes představí někoho, kdo umí dobře napsat prompt do ChatGPT. Jan Romportl však patří k&nbsp;opravdu těm…</p></button>
+    <button type="button" class="post" data-post="med-veda"><div class="cover"><img src="img/med-veda-1.jpg" alt="" loading="lazy"></div><time>14.&nbsp;12.&nbsp;2025</time><h3>Generativní AI ve vědě: Od Deep Research po analýzu dat</h3><p>Umělá inteligence už není jen o&nbsp;generování textu. Stává se sofistikovaným partnerem pro vědeckou práci, který dokáže provádět hloubkové rešerše…</p></button>
+    <button type="button" class="post" data-post="med-design"><div class="cover"><img src="img/med-design-1.jpg" alt="" loading="lazy"></div><time>14.&nbsp;12.&nbsp;2025</time><h3>Jak ovládnout Generativní AI v&nbsp;designu</h3><p>Svět digitálního designu prochází jednou z&nbsp;největších transformací za poslední dekády. Do hry vstupuje umělá inteligence, která mění pravidla hry…</p></button>
+    <button type="button" class="post" data-post="med-chatboti"><div class="cover"><img src="img/med-chatboti-1.jpg" alt="" loading="lazy"></div><time>19.&nbsp;6.&nbsp;2024</time><h3>Využití chatbotů ve vzdělávání</h3><p>V&nbsp;dnešní době, kdy je umělá inteligence na vzestupu, začínají chatboti založení na umělé inteligenci hrát klíčovou roli také ve vzdělávacím procesu.…</p></button>
+    <button type="button" class="post" data-post="med-mikro"><div class="cover"><img src="img/med-mikro-1.jpg" alt="" loading="lazy"></div><time>21.&nbsp;5.&nbsp;2024</time><h3>Inovace ve vzdělávání pomocí mikrocertifikátů</h3><p>Vzdělávací prostředí se neustále vyvíjí a&nbsp;jedním z&nbsp;nových trendů jsou mikrocertifikáty, které představují rychlé a&nbsp;flexibilní způsoby, jak získat…</p></button>
+    <button type="button" class="post" data-post="med-dukazy"><div class="cover"><img src="img/med-dukazy-1.jpg" alt="" loading="lazy"></div><time>21.&nbsp;5.&nbsp;2024</time><h3>Prozkoumání edukace založené na důkazech</h3><p>Edukace založená na důkazech představuje přístup, který se snaží aplikovat výsledky vědeckého výzkumu do pedagogické praxe. Každý pedagogický postup…</p></button>
+    <button type="button" class="post" data-post="med-arch"><div class="cover"><img src="img/med-arch-1.jpg" alt="" loading="lazy"></div><time>21.&nbsp;5.&nbsp;2024</time><h3>Architektura univerzit a&nbsp;moderní pojetí staveb určených pro vzdělávání</h3><p>V&nbsp;60. a&nbsp;70. letech minulého století došlo k&nbsp;masivnímu nárůstu počtu studentů, což vedlo k&nbsp;nutnosti rychlého přizpůsobení univerzitních prostor a…</p></button>
+    <button type="button" class="post" data-post="med-ekon"><div class="cover"><img src="img/med-ekon-1.jpg" alt="" loading="lazy"></div><time>21.&nbsp;5.&nbsp;2024</time><h3>Vzdělání a&nbsp;ekonomický rozvoj: Jaký je skutečný dopad vzdělávání na hospodářství?</h3><p>Na otázku „Proč se vzděláváme a&nbsp;k&nbsp;čemu nám to vlastně je?“ se můžeme podívat pohledem individuálním, ale také můžeme zkoumat dopad vzdělávání na…</p></button>
+    <button type="button" class="post" data-post="med-montessori"><div class="cover"><img src="img/med-montessori-1.jpg" alt="" loading="lazy"></div><time>11.&nbsp;4.&nbsp;2024</time><h3>Montessori škola jako populární alternativa ve vzdělávání ve 21. století</h3><p>Alternativní vzdělávací systémy nabízejí různorodé přístupy k&nbsp;učení, které se liší od tradičních metod používaných ve většině škol. Tyto modely se…</p></button>
+    <button type="button" class="post" data-post="clanek-ai"><div class="cover"><img src="img/cover-ai.jpg" alt="" loading="lazy"></div><time>31.&nbsp;1.&nbsp;2024</time><h3>Designový proces a&nbsp;umělá inteligence aneb budou vůbec ještě potřeba designéři a&nbsp;designérky?</h3><p>Esej do předmětu ISKM02 o&nbsp;tom, proč AI designéry nenahradí, ale může zúžit prostor pro juniory.</p></button>
+    <button type="button" class="post" data-post="clanek-kniha"><div class="cover"><img src="img/cover-kniha.jpg" alt="" loading="lazy"></div><time>31.&nbsp;1.&nbsp;2024</time><h3>Jaká je budoucnost knižního trhu ve 21. století v&nbsp;ČR?</h3><p>E-knihy, nové prodejní kanály a&nbsp;audioknihy namluvené AI vedle tištěné knihy.</p></button>
+    <button type="button" class="post" data-post="clanek-vyzvy"><div class="cover"><img src="img/cover-vyzvy.jpg" alt="" loading="lazy"></div><time>14.&nbsp;1.&nbsp;2024</time><h3>Kreativní výzvy na KISKu</h3><p>Storyboard z&nbsp;AI generátoru, nové využití brownfieldu Malá Amerika a&nbsp;trendy v&nbsp;podcastech.</p></button>
   </div>
 </div></section>
 
@@ -299,6 +366,7 @@ nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
     <li><div class="when">2024 – 2025</div><div><h3>Fotograf na univerzitních akcích</h3><div class="org">Masarykova univerzita</div><ul>
       <li>Zimní škola KISK 2025: fotodokumentace akce a&nbsp;postprodukce.</li>
       <li>Předškolovák 2024, 2025: fotodokumentace univerzitní akce pro budoucí studující a&nbsp;postprodukce.</li>
+      <li>Ples Fakulty informatiky: fotodokumentace akce.</li>
     </ul></div></li>
     <li><div class="when">2024 – 2025</div><div><h3>Dobrovolník</h3><div class="org">Festival televizních a&nbsp;online seriálů Serial Killer, Brno</div><ul>
       <li>Informační a&nbsp;organizační podpora návštěvníků a&nbsp;podpora produkce.</li>
@@ -340,6 +408,7 @@ footer .cp{opacity:.6;font-size:13px;margin-top:40px}
 </div></footer>
 
 <script src="reflexe.js"></script>
+<script src="medium.js"></script>
 <script>
 {
 const R=window.R||{};
@@ -395,27 +464,38 @@ const S=[
  {k:'PV113',s:[2],n:'Produkce audiovizuálního díla',t:'film',f:'fi'},
  {k:'PV174',s:[2,3,4,5,6],n:'Laboratoř elektronických a multimediálních aplikací (LEMMA)',t:'film',f:'fi',d:1}
 ].filter(x=>!x.h);
-const POST={'clanek-ai':['Designový proces a umělá inteligence aneb budou vůbec ještě potřeba designéři a designérky?','Esej'],'clanek-kniha':['Jaká je budoucnost knižního trhu ve 21. století v ČR?','Odborné pojednání · ISKM03'],'clanek-vyzvy':['Kreativní výzvy na KISKu – podzim 2023','Kreativní výzvy · ISKM03']};
+const POST={'clanek-ai':['Designový proces a umělá inteligence aneb budou vůbec ještě potřeba designéři a designérky?','Esej'],'clanek-kniha':['Jaká je budoucnost knižního trhu ve 21. století v ČR?','Odborné pojednání · ISKM03'],'clanek-vyzvy':['Kreativní výzvy na KISKu','Kreativní výzvy · ISKM03'],"med-romportl":["Pohled Jana Romportla na exponenciální růst, rizika umělé inteligence a na to, proč bychom měli začít řešit bezpečnost AI", "Medium"],"med-veda":["Generativní AI ve vědě: Od Deep Research po analýzu dat", "Medium"],"med-design":["Jak ovládnout Generativní AI v designu", "Medium"],"med-chatboti":["Využití chatbotů ve vzdělávání", "Medium · EDTECH KISK"],"med-mikro":["Inovace ve vzdělávání pomocí mikrocertifikátů", "Medium · EDTECH KISK"],"med-dukazy":["Prozkoumání edukace založené na důkazech", "Medium · EDTECH KISK"],"med-arch":["Architektura univerzit a moderní pojetí staveb určených pro vzdělávání", "Medium · EDTECH KISK"],"med-ekon":["Vzdělání a ekonomický rozvoj: Jaký je skutečný dopad vzdělávání na hospodářství?", "Medium · EDTECH KISK"],"med-montessori":["Montessori škola jako populární alternativa ve vzdělávání ve 21. století", "Medium · EDTECH KISK"]};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// === PROJEKTY A TVORBA – nový projekt přidáš sem
+const PRJ=[
+ {t:'Hledání lékaře v aplikaci JMK',k:'Celý designový proces · 2025 · ISKM48 Service design workshop',c:'ISKM48',d:'Návrh mobilní aplikace pro vyhledání lékaře na mapě nebo v seznamu, s filtry podle specializace a dostupnosti a s hodnocením od pacientů. Projekt prošel celým designovým procesem Double Diamond: od výzkumu a insightů přes prioritizaci a user flow až po uživatelské testování.',img:'img/sdw.jpg',l:[['Prototyp','https://www.figma.com/proto/pdwdachBOcxGPyeBqbNotn/SDW---Full-Prototype?node-id=384-3881&t=KuT9I2NBOFY1jBP2-0&scaling=scale-down&content-scaling=fixed&page-id=181%3A2033&starting-point-node-id=384%3A3881'],['Prezentace','https://www.figma.com/design/pdwdachBOcxGPyeBqbNotn/SDW---Full-Prototype?node-id=261-2962&p=f&t=KuT9I2NBOFY1jBP2-0'],['Designový proces','https://www.figma.com/board/aQXG0Clx2fwbNOHQSBUoG7/SDW?node-id=0-1&t=gGVJ6LV5XUCyFFsS-1']]},
+ {t:'Navigace v knihovně PřF',k:'Uživatelský výzkum · 2024–2025 · ISKM65 Uživatelský výzkum',c:'ISKM65',d:'Výzkum toho, jak studenti vnímají navigaci v knihovně Přírodovědecké fakulty MU a co jim při orientaci pomáhá nebo dělá potíže. Použili jsme stínování uživatelů, dotazy po stínování a hloubkové rozhovory se čtyřmi studenty. Nejdůležitější zjištění: upravit systém signatur a zpřehlednit vyhledávací cestu.',img:'img/uv.jpg',l:[['Prezentace','https://docs.google.com/presentation/d/1rQqZauv_i0hVrzaIsACXAP5P3TY8NiNP/edit#slide=id.p10'],['Designový proces','https://miro.com/app/board/uXjVLV1XdaA=/?moveToWidget=3458764609921828417&cot=14']]},
+ {t:'Ve sr*čkách',k:'Krátkometrážní dokument · 2024 · Filmový festival FI MU',d:'Dokument o mladém Michalovi, který prozkoumává kanalizace a podzemí v Brně a své objevy sdílí na YouTube. Film se umístil na 4. místě v hlasování poroty FFFIMU. Podílel jsem se na námětu, kameře, střihu a světlech.',img:'img/film-kanal.jpg',v:1,l:[['Přehrát na YouTube','https://www.youtube.com/watch?v=tZT_n6DSc3s']]},
+ {t:'Most generací',k:'Prototyp webu · 2024 · ISKM11 Společnost, technologie a kulturní areál',c:'ISKM11',d:'Návrh webu pro koncept Most generací: VR dobrodružství, ve kterém rodiče a děti společně plní interaktivní úkoly rozvíjející kritické myšlení, kreativitu a digitální dovednosti.',img:'img/most-generaci.jpg',l:[['Interaktivní prototyp','https://www.figma.com/proto/MRwYKGrwMbZPBdrjN1UD0G/Kulturni-Areal---Prototyp?node-id=113-63&starting-point-node-id=113%3A63']]},
+ {t:'Chatbot pro laboratoř LEMMA',k:'Prototyp chatbota · 2025 · ISKB82 AI v praxi',c:'ISKB82',d:'AI asistent pro studentskou filmovou laboratoř LEMMA na FI MU, který odpovídá členům na časté dotazy, radí s technikou a pomáhá s rezervací vybavení. Projekt zahrnoval uživatelský výzkum, etickou analýzu a návrh postupného nasazení. Prototyp vznikl jako vlastní GPT s webovým rozhraním ve v0.',img:'img/lemma.jpg',l:[['AI asistent','https://chatgpt.com/g/g-6807f93875088191b5df7c7fcbed821c-lemma-asistent'],['Webový prototyp','https://lemma-bot.vercel.app/'],['Dokument','https://drive.google.com/drive/folders/1LGBV14FScGvprfHmtrSq1aYkIN9cm_RI?usp=sharing']]},
+ {t:'Prototyp rozšíření prohlížeče pro odhalování dezinformací',k:'Prototyp rozšíření prohlížeče · 2026 · PV267 Graphic Design for Web',c:'PV267',d:'Rozšíření, které v jednoduchém vyskakovacím okně rychle shrne a vyhodnotí webový článek, a tlačítkem Detailní analýza nabídne hlubší rozbor. Zaměřuje se na webové články. Návrh vychází z rešerše existujících nástrojů (InVID WeVerify, Verifee, NewsGuard).',img:'img/plugin.jpg',l:[['Interaktivní prototyp','https://www.figma.com/proto/AAAGgTI8NOmiaQTJYyLifj/Vaclav?node-id=72-1811&t=MGwfvMNfhdurJpkp-0&scaling=scale-down&content-scaling=fixed&page-id=53%3A33'],['Návrh ve Figmě','https://www.figma.com/design/AAAGgTI8NOmiaQTJYyLifj/Vaclav?node-id=0-1&p=f&t=MGwfvMNfhdurJpkp-0']]}
+];
+const prjCard=p=>`<article class="prj"><a class="th${p.v?' v':''}" href="${esc(p.l[0][1])}" aria-label="${esc(p.l[0][0])}: ${esc(p.t)}"><img src="${esc(p.img)}" alt="" width="720" height="405"></a><div class="k">${esc(p.k)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="btns">${p.l.map(([l,u],i)=>`<a class="btn${i?'':' pri'}" href="${esc(u)}">${esc(l)}</a>`).join('')}</div></article>`;
 const has=x=>!!R[x.k];
-const stTxt=x=>has(x)?'Číst reflexi':(x.st||'Reflexe se připravuje');
+const hasP=x=>PRJ.some(p=>p.c===x.k);
+const stTxt=x=>has(x)?'Číst reflexi':hasP(x)?'Projekt z předmětu':(x.st||'Reflexe se připravuje');
 
 // --- statistiky
 document.getElementById('stats').innerHTML=[[S.length,'předmětů'],[KREDITY,'kreditů ECTS'],[S.filter(x=>x.f==='ff').length,'předmětů na FF MU'],[S.filter(x=>x.f==='fi').length,'předmětů na FI MU']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
 
 // --- karty předmětů
 function card(x){
-  return `<button type="button" class="card ${x.f}${x.p?' pv':''}" data-k="${esc(x.k)}"><span class="top"><span class="code">${esc(x.k)}</span>${x.p?'<span class="tag">Povinný</span>':`<span>${x.f==='fi'?'FI':'FF'}${x.d?' · dlouhodobý projekt':''}</span>`}</span><strong>${esc(x.n)}</strong><em class="${has(x)?'has':''}">${esc(stTxt(x))}</em></button>`;
+  return `<button type="button" class="card ${x.f}${x.p?' pv':''}" data-k="${esc(x.k)}"><span class="top"><span class="code">${esc(x.k)}</span>${x.p?'<span class="tag">Povinný</span>':`<span>${x.f==='fi'?'FI':'FF'}${x.d?' · dlouhodobý projekt':''}</span>`}</span><strong>${esc(x.n)}</strong><em class="${has(x)||hasP(x)?'has':''}">${esc(stTxt(x))}</em></button>`;
 }
-const obl=Object.keys(OBL),SEMN=[1,2,3,4,5,6,7];
+const obl0=Object.keys(OBL),SEMN=[1,2,3,4,5,6,7];const oblS=()=>obl0.map(o=>[o,S.filter(x=>x.t===o).length]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
 let cur='all';
 const tabs=document.getElementById('tabs'),list=document.getElementById('list');
-function drawTabs(){tabs.innerHTML=[['all','Vše',S.length+' předmětů'],['sem','Po semestrech',SEMN.length+' semestrů'],...obl.map(o=>[o,OBL[o],S.filter(x=>x.t===o).length+' předmětů'])].map(([v,a,b])=>`<button type="button" role="tab" data-v="${v}" aria-selected="${cur===v}">${a}<small>${b}</small></button>`).join('')}
+function drawTabs(){tabs.innerHTML=[['all','Vše',S.length+' předmětů'],['sem','Po semestrech',SEMN.length+' semestrů'],...oblS().map(o=>[o,OBL[o],S.filter(x=>x.t===o).length+' předmětů'])].map(([v,a,b])=>`<button type="button" role="tab" data-v="${v}" aria-selected="${cur===v}">${a}<small>${b}</small></button>`).join('')}
 const sortP=a=>a.slice().sort((x,y)=>(y.p||0)-(x.p||0));
 function group(title,it){return it.length?`<div class="sem"><h4>${title}<small>${it.length}</small></h4><div class="grid">${it.map(card).join('')}</div></div>`:''}
 function drawList(){
   if(cur==='sem'){list.innerHTML=SEMN.map(n=>group(n+'. semestr',sortP(S.filter(x=>x.s.includes(n))))).join('');return}
-  list.innerHTML=(cur==='all'?obl:[cur]).map(o=>group(OBL[o],sortP(S.filter(x=>x.t===o)))).join('');
+  list.innerHTML=(cur==='all'?oblS():[cur]).map(o=>group(OBL[o],sortP(S.filter(x=>x.t===o)))).join('');
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.v;drawTabs();drawList()});
 drawTabs();drawList();
@@ -431,14 +511,35 @@ function show(top,title,html,cls){
 function openSubj(k){
   const x=S.find(y=>y.k===k);if(!x)return;const r=R[k];
   const meta=`<span class="code">${esc(x.k)}</span> · ${x.p?'povinný předmět · ':''}${OBL[x.t]} · ${x.f==='fi'?'FI MU':'FF MU'}${r?' · '+esc(r.d):''}`;
-  show(meta,x.n,r?r.h:`<p>${x.st?esc(x.st)+'.':'Reflexi k tomuto předmětu teprve připravuji.'}</p>`,x.f);
+  const pj=PRJ.filter(p=>p.c===x.k);
+  const pjh=pj.length?`<h4 style="font-family:Archivo,sans-serif;font-size:18px;margin:24px 0 12px">Projekt z předmětu</h4>`+pj.map(prjCard).join(''):'';
+  show(meta,x.n,(r?r.h:(pj.length?'':`<p>${x.st?esc(x.st)+'.':'Reflexi k tomuto předmětu teprve připravuji.'}</p>`))+pjh,x.f);
 }
+R['plan-1sem']={d:'podzim 2023',h:'<p>Ahoj, jmenuji se Vašek a&nbsp;studuji první semestr magisterského studijního programu oboru Informační studia a&nbsp;knihovnictví na Filozofické fakultě Masarykovy univerzity. V&nbsp;rámci studia mám v&nbsp;plánu se nejvíce zaměřit na designovou a&nbsp;datovou profilaci. Obě tyto oblasti jsou mi blízké, jelikož jsem se s&nbsp;nimi již setkal v&nbsp;minulém studiu. V&nbsp;současné době mě také hodně zajímá problematika umělé inteligence a&nbsp;obecně předměty zaměřené na moderní technologie. Jsem tedy moc rád, že na KISKu existují také předměty z&nbsp;této oblasti.</p><p>Bakalářský titul jsem získal na fakultě informatiky a&nbsp;statistiky Vysoké školy ekonomické v&nbsp;Praze. Studium bylo určitě zajímavé, ale s&nbsp;postupem času jsem si uvědomil, že by bylo dobré vyměnit jak školu, tak i&nbsp;město, ve kterém budu studovat své navazující studium.</p><p>Přestože bylo studium hodně užitečné, tak jsem si taky uvědomil, že mi celou tu dobu chyběly více humanitně zaměřené předměty, které jsem předtím neměl možnost studovat. Proto jsem se rozhodl přihlásit se na navazující magisterské studium na KISK a&nbsp;myslím si, že to byla dobrá volba 🙂 Původně byla hlavní motivací pro mé studium na KISKu designová specializace. Po dalším prozkoumání jsem však zjistil, že KISK a&nbsp;obecně celá Masarykova univerzita nabízí mnoho zajímavých předmětů (například v&nbsp;datové profilaci), které mám v&nbsp;plánu si v&nbsp;budoucnu zapsat.</p><p>Do studia tedy vstupuji s&nbsp;tím, že se primárně zaměřím na specializace, kterým bych se chtěl v&nbsp;budoucnu věnovat. V&nbsp;současné době, ještě nejsem pevně rozhodnutý, zda to bude více designově, či datově zaměřené a&nbsp;proto mám zatím v&nbsp;plánu studovat předměty obou specializací. Vedle toho však rozhodně plánuji využít velký výběr volitelných předmětů na Masarykově univerzitě.</p>'};POST['plan-1sem']=['Plán a očekávání od studia','Cesta studiem · 1. semestr'];
+R['ohlednuti']={d:'7. 12. 2026',h:"<p>V&nbsp;plánu a&nbsp;očekáváních od studia v&nbsp;prvním semestru jsem psal o&nbsp;tom, že se nejvíce zaměřím na designovou profilaci, data a&nbsp;umělou inteligenci. Design a&nbsp;umělou inteligenci jsem nakonec studoval do hloubky, z&nbsp;dat bohužel sešlo. Logicky jsem tedy zvolil profilaci Design informačních služeb. Základ mi dal předmět Design informačních služeb, rozhraní a&nbsp;interakcí, kde jsem pochopil, že design je proces s&nbsp;výzkumem, nápady a&nbsp;testováním, ne jen vzhled. Také mě zajímaly kurzy zaměřené na umělou inteligenci a&nbsp;ty, které se nabízely na Filozofické fakultě, byly výborné. Kurz AI v&nbsp;praxi od Kateřiny Švidrnochové mě zaujal natolik, že ho už druhý semestr pomáhám tutorovat, a&nbsp;moc mě baví toto spojení designové práce s&nbsp;AI nástroji. Propojit uživatelskou zkušenost a&nbsp;umělou inteligenci jsem chtěl i&nbsp;v&nbsp;diplomové práci, a&nbsp;vznikla tak práce Uživatelská zkušenost s&nbsp;AI chatboty v&nbsp;zákaznickém servisu a&nbsp;podpoře. Zároveň jsem si v&nbsp;ní chtěl vyzkoušet kvalitativní i&nbsp;kvantitativní výzkum, protože designér potřebuje obě perspektivy: kvalitativní metody odhalují motivace a&nbsp;kontext, v&nbsp;nichž uživatelé jednají, kvantitativní umožňují zjištění ověřit na větším vzorku a&nbsp;opřít o&nbsp;ně designová rozhodnutí.</p><p>Za nejdůležitější předměty považuji tři. Service design workshop mi ukázal designový proces celý. Při návrhu aplikace pro hledání lékaře jsme prošli všemi fázemi od výzkumu po uživatelské testování. Design v&nbsp;souvislostech s&nbsp;Romanem Sellnerem Novotným mi zase trochu změnil pohled na design. Dozvěděl jsem se, že existuje spekulativní a&nbsp;tranzitivní design, a&nbsp;uvědomil jsem si, že dominantní lidsky orientovaný design (human-centred design) funguje uvnitř zavedených struktur a&nbsp;status quo spíš reprodukuje, než aby ho narušoval. AI v&nbsp;praxi mě naučilo používat designové myšlení společně s&nbsp;rychlým prototypováním pomocí AI nástrojů, což se hodí napříč všemi projekty. Z&nbsp;dalších předmětů mě bavila Učící se společnost a&nbsp;Informační politika a&nbsp;management.</p><p>Z&nbsp;četby mi nejvíc utkvěla kniha The Design of Everyday Things od Dona Normana, kterou jsem četl jako součást předmětu Informační architektura. Je to prostě designový základ. Kvůli tutorství jsem si přečetl také knihu Michala Černého Design digitálního vzdělávacího prostředí, která je výborná pro každého, kdo navrhuje online kurzy, protože ukazuje, že výuku nejde jen přenést do digitálního prostředí, ale je potřeba respektovat jeho vlastní zákonitosti.</p><p>Studium mě posunulo od technického pohledu z&nbsp;bakalářského studia ke způsobu uvažování, který začíná u&nbsp;lidí a&nbsp;jejich kontextu. Teoretické znalosti z&nbsp;KISKu, tedy výzkum, uživatele a&nbsp;návrhový proces, jsem propojil s&nbsp;praktickými grafickými dovednostmi, protože jsem si zapisoval grafické předměty na FI MU. Přijde mi to jako dobrý nápad a&nbsp;vždy tam byla volná kapacita. Doporučil bych to i&nbsp;studentům KISKu, které zajímá UX a&nbsp;chtěli by nahlédnout i&nbsp;do oblasti vývoje UI. Po studiu bych rád hledal práci jako UX/UI designér.</p>"};POST['ohlednuti']=['Ohlédnutí za studiem','Cesta studiem · poslední semestr'];
 function openPost(id){const r=R[id],p=POST[id];if(!r||!p)return;show(`${esc(p[1])} · ${esc(r.d)}`,p[0],r.h,'')}
 document.addEventListener('click',e=>{
+  const rk=e.target.closest('[data-rk]');if(rk){e.preventDefault();openSubj(rk.dataset.rk);return}
   const c=e.target.closest('.card');if(c){openSubj(c.dataset.k);return}
   const p=e.target.closest('[data-post]');if(p){e.preventDefault();openPost(p.dataset.post);return}
   if(e.target.id==='cls'||e.target===dlg)dlg.close();
 });
+
+
+document.getElementById('prj').innerHTML=PRJ.map(prjCard).join('');
+function carousel(id){const t=document.getElementById(id);if(!t)return;t.classList.add('car-track');
+ const nav=document.createElement('div');nav.className='car-nav';
+ nav.innerHTML='<button type="button" aria-label="Předchozí">←</button><button type="button" aria-label="Další">→</button><span class="cnt" aria-live="polite"></span>';
+ t.after(nav);const [pv,nx]=nav.querySelectorAll('button'),cnt=nav.querySelector('.cnt');
+ const step=()=>t.clientWidth+parseFloat(getComputedStyle(t).columnGap||0);
+ const per=()=>Math.max(1,Math.round((t.clientWidth+parseFloat(getComputedStyle(t).columnGap||0))/(t.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||0))));
+ const upd=()=>{const n=t.children.length,p=per(),pages=Math.ceil(n/p),i=Math.min(pages-1,Math.round(t.scrollLeft/step()));
+  pv.disabled=t.scrollLeft<4;nx.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;
+  const a=i*p+1,b=Math.min(n,(i+1)*p);cnt.textContent=a+(b>a?'–'+b:'')+' z '+n;nav.hidden=pages<2};
+ pv.onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'});nx.onclick=()=>t.scrollBy({left:step(),behavior:'smooth'});
+ t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd()}
+carousel('prj');carousel('pgrid');
+
 
 // --- lístky v úvodu
 const L=[
@@ -475,16 +576,18 @@ study.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSt
 
 // --- přepínání Studium / Práce
 const V={studium:document.getElementById('v-studium'),prace:document.getElementById('v-prace')};
-const NAV={studium:[['o-mne','O mně'],['predmety','Předměty'],['prispevky','Příspěvky']],prace:[['zkusenosti','Zkušenosti'],['dovednosti','Dovednosti'],['dalsi','Další zkušenosti']]};
+const NAV={studium:[['o-mne','O mně'],['cesta','Cesta studiem'],['predmety','Předměty'],['projekty','Projekty'],['prispevky','Příspěvky']],prace:[['zkusenosti','Zkušenosti'],['dovednosti','Dovednosti'],['dalsi','Další zkušenosti']]};
 const nav=document.getElementById('nav');
 let view='studium';
 function setView(v,scroll){
   view=v;for(const k in V)V[k].hidden=k!==v;
   for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',b.dataset.view===v);
-  nav.innerHTML=NAV[v].map(([id,l])=>`<a href="#${id}">${l}</a>`).join('')+'<a href="#kontakt">Kontakt</a>';
+  nav.innerHTML=NAV[v].map(([id,l])=>`<a href="#${id}">${l}</a>`).join('');
   if(scroll)window.scrollTo(0,0);
 }
-document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setView(b.dataset.view,true);try{history.replaceState(null,'','#'+b.dataset.view)}catch(err){}});
+function go(v){setView(v,true);try{history.replaceState(null,'',location.pathname+(v==='prace'?'#prace':''))}catch(err){}}
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.view)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();go(a.dataset.go)});
 function fromHash(){
   const h=location.hash.slice(1);if(!h)return;
   if(h==='bakalar'){setView('studium');setStudy('vse');document.getElementById('predmety').scrollIntoView();return}
