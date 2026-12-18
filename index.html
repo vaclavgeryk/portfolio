@@ -609,7 +609,7 @@ function setView(v,scroll){
   nav.innerHTML=(en()?EN.nav:NAV)[v].map(([id,l])=>`<a href="#${id}">${l}</a>`).join('');
   if(scroll)window.scrollTo(0,0);
 }
-function go(v){setView(v,true);try{history.replaceState(null,'',location.pathname+(v==='prace'?'#prace':''))}catch(err){}}
+function go(v){setView(v,true);try{history.replaceState(null,'',location.pathname+location.search+(v==='prace'?'#prace':''))}catch(err){}}
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.view)});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();go(a.dataset.go)});
 function fromHash(){
@@ -648,7 +648,7 @@ function render(){
 function setLang(l){
   if(!EN||l===lang)return;lang=l;
   try{localStorage.setItem('lang',l)}catch(e){}
-  try{const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
+  try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
   if(dlg.open)dlg.close();
   render();
 }
