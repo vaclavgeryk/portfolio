@@ -65,7 +65,7 @@ nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
     <nav id="nav"></nav>
     <div class="seg" role="group" aria-label="Část portfolia" data-ia="aria-label:seggrp">
       <button type="button" data-view="studium" aria-pressed="true" data-i="seg1">Studium</button>
-      <button type="button" data-view="prace" aria-pressed="false" data-i="seg2">Práce</button>
+      <button type="button" data-view="prace" aria-pressed="false" data-i="seg2">Životopis</button>
     </div>
     <button type="button" class="lang" id="lang" aria-label="Switch to English" title="English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span id="langtxt">EN</span></button>
   </div>
@@ -110,9 +110,9 @@ nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
 </style>
 <section class="hero" id="studium"><div class="wrap hgrid">
   <div>
-    <h1>Václav Géryk<span data-i="hero_role">Student KISK, design informačních služeb</span></h1>
+    <h1>Václav Géryk<span data-i="hero_role">Student KISK, profilace Design informačních služeb</span></h1>
     <p data-i="hero_p">Studijní portfolio navazujícího magisterského studia na Filozofické fakultě Masarykovy univerzity. Kdo jsem, proč studuji KISK, co si z&nbsp;předmětů odnáším a&nbsp;kam směřuji.</p>
-    <div class="btns"><a class="btn pri" href="#predmety" data-i="hero_b1">Předměty a&nbsp;reflexe</a><a class="btn" href="#prace" data-go="prace" data-i="hero_b2">Pracovní portfolio →</a></div>
+    <div class="btns"><a class="btn pri" href="#predmety" data-i="hero_b1">Předměty a&nbsp;reflexe</a><a class="btn" href="#prace" data-go="prace" data-i="hero_b2">Životopis →</a></div>
   </div>
   <div class="stack">
     <button type="button" class="deck" id="deck" aria-label="Další lístek" data-ia="aria-label:deck"></button>
@@ -176,6 +176,7 @@ nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
 .card .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
 .card .tag{background:var(--ink);color:var(--bg);font-weight:600;font-size:12px;border-radius:3px;padding:0 6px}
 .card strong{font-size:17px;line-height:1.3;font-weight:600}
+.card.plain,.card.plain:hover{cursor:default;transform:none;box-shadow:none}
 .card em{font-style:normal;font-size:13px;color:var(--mute);margin-top:auto}
 .card em.has{color:var(--ink);font-weight:600}
 .card em.has::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;vertical-align:1px}
@@ -324,8 +325,8 @@ button.cc{cursor:pointer;transition:transform .2s}button.cc:hover{transform:tran
 @media(max-width:720px){.skills{grid-template-columns:1fr}}
 </style>
 <section class="phero" id="prace"><div class="wrap">
-  <h1 data-i="prace_h">Pracovní portfolio</h1>
-  <p data-i="prace_p">Přehled mých pracovních a odborných zkušeností, znalostí a dovedností. Tato část doplňuje studijní portfolio o to, co dělám mimo výuku: tutorskou a produkční práci, organizaci akcí a dobrovolnictví.</p>
+  <h1 data-i="prace_h">Životopis</h1>
+  <p data-i="prace_p">Přehled mých pracovních a odborných zkušeností, znalostí a dovedností. Tato část doplňuje studijní portfolio o to, co dělám mimo výuku.</p>
   <div class="btns"><a class="btn" href="#studium" data-go="studium" data-i="prace_b">← Studijní portfolio</a></div>
 </div></section>
 
@@ -360,9 +361,9 @@ button.cc{cursor:pointer;transition:transform .2s}button.cc:hover{transform:tran
   <h2 data-i="dov_h">Znalosti a&nbsp;dovednosti</h2>
   <div class="skills">
     <div data-i="sk1"><b>Design a&nbsp;výzkum</b><span>designové myšlení, design služeb, uživatelský výzkum (dotazníky, rozhovory, eye-tracking), uživatelské testování, wireframing, interakční design a&nbsp;návrh uživatelského rozhraní (UI), přístupnost (accessibility), Figma, Miro, Adobe Illustrator, Photoshop.</span></div>
-    <div data-i="sk2"><b>Vzdělávací technologie</b><span>znalost IS MU v&nbsp;roli Učitel (tvorba interaktivních osnov, poznámkové bloky...), MS Office, MS Teams, Zoom, Miro, Notion, CMS Umbraco, využití VR headsetu ve výuce, tvorba portfolií (WordPress, prototypování s&nbsp;AI).</span></div>
-    <div data-i="sk3"><b>AI</b><span>využití AI a&nbsp;automatizací ve vzdělávání, tvorba vlastních Claude a&nbsp;Gemini skills, využívání univerzitních AI nástrojů (Copilot, NotebookLM), nasazení vlastního AI prostředí (LibreChat).</span></div>
-    <div data-i="sk4"><b>Programování a&nbsp;vývojové nástroje</b><span>HTML, CSS, JavaScript, Python, GitLab, Railway, v0 by Vercel</span></div>
+    <div data-i="sk2"><b>Vzdělávací technologie</b><span>MS Office, MS Teams, Zoom, Miro, Notion, CMS Umbraco, využití VR headsetu ve výuce.</span></div>
+    <div data-i="sk3"><b>AI</b><span>prompt engineering, prototypování s&nbsp;AI, využití AI a&nbsp;automatizací ve vzdělávání, tvorba vlastních Claude a&nbsp;Gemini skills, využívání univerzitních AI nástrojů (Copilot, NotebookLM), nasazení vlastního AI prostředí (LibreChat).</span></div>
+    <div data-i="sk4"><b>Programování a&nbsp;vývojové nástroje</b><span>HTML, CSS, JavaScript, TypeScript, Python, SQL, GitLab, GitHub</span></div>
     <div data-i="sk5"><b>Jazyky</b><span>čeština – rodilý mluvčí, angličtina – B2 (FCE), ruština – B1</span></div>
     <div data-i="sk6"><b>Certifikáty</b><span>Elements of AI: Introduction to AI (University of Helsinki, 2026), Google Digital Garage (2022)</span></div>
   </div>
@@ -498,7 +499,7 @@ const Pn=p=>{if(!en())return p;const e=EN.prj[PRJ.indexOf(p)];return e?{...p,t:e
 const prjCard=p0=>{const p=Pn(p0);return `<article class="prj"><a class="th${p.v?' v':''}" href="${esc(p.l[0][1])}" aria-label="${esc(p.l[0][0])}: ${esc(p.t)}"><img src="${esc(p.img)}" alt="" width="720" height="405"></a><div class="k">${esc(p.k)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="btns">${p.l.map(([l,u],i)=>`<a class="btn${i?'':' pri'}" href="${esc(u)}">${esc(l)}</a>`).join('')}</div></article>`};
 const has=x=>!!R[x.k];
 const hasP=x=>PRJ.some(p=>p.c===x.k);
-const stTxt=x=>has(x)?(en()?EN.ui.read:'Číst reflexi'):hasP(x)?(en()?EN.ui.proj:'Projekt z předmětu'):(x.st?(en()?(EN.ui.st[x.st]||x.st):x.st):(en()?EN.ui.prep:'Reflexe se připravuje'));
+const stTxt=x=>has(x)?(en()?EN.ui.read:'Číst reflexi'):hasP(x)?(en()?EN.ui.proj:'Projekt z předmětu'):(x.st?(en()?(EN.ui.st[x.st]||x.st):x.st):'');
 
 // --- statistiky
 function drawStats(){const lb=en()?EN.ui.stats:['předmětů','kreditů ECTS','předmětů na FF MU','předmětů na FI MU'];document.getElementById('stats').innerHTML=[S.length,KREDITY,S.filter(x=>x.f==='ff').length,S.filter(x=>x.f==='fi').length].map((v,i)=>`<div><b>${v}</b><small>${lb[i]}</small></div>`).join('')}
@@ -506,7 +507,8 @@ drawStats();
 
 // --- karty předmětů
 function card(x){
-  return `<button type="button" class="card ${x.f}${x.p?' pv':''}" data-k="${esc(x.k)}"><span class="top"><span class="code">${esc(x.k)}</span>${x.p?'<span class="tag">'+(en()?EN.ui.comp:'Povinný')+'</span>':`<span>${x.f==='fi'?'FI':'FF'}${x.d?' · '+(en()?EN.ui.longterm:'dlouhodobý projekt'):''}</span>`}</span><strong>${esc(nm(x))}</strong><em class="${has(x)||hasP(x)?'has':''}">${esc(stTxt(x))}</em></button>`;
+  const s=stTxt(x),T=s?'button':'div';
+  return `<${T}${s?` type="button" data-k="${esc(x.k)}"`:''} class="card ${x.f}${x.p?' pv':''}${s?'':' plain'}"><span class="top"><span class="code">${esc(x.k)}</span>${x.p?'<span class="tag">'+(en()?EN.ui.comp:'Povinný')+'</span>':`<span>${x.f==='fi'?'FI':'FF'}${x.d?' · '+(en()?EN.ui.longterm:'dlouhodobý projekt'):''}</span>`}</span><strong>${esc(nm(x))}</strong>${s?`<em class="${has(x)||hasP(x)?'has':''}">${esc(s)}</em>`:''}</${T}>`;
 }
 const obl0=Object.keys(OBL),SEMN=[1,2,3,4,5,6,7];const oblS=()=>obl0.map(o=>[o,S.filter(x=>x.t===o).length]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
 let cur='all';
@@ -534,7 +536,7 @@ function openSubj(k){
   const meta=`<span class="code">${esc(x.k)}</span> · ${x.p?(en()?EN.ui.compCourse:'povinný předmět')+' · ':''}${OBLn(x.t)} · ${x.f==='fi'?'FI MU':'FF MU'}${r?' · '+esc(fmtD(r.d)):''}`;
   const pj=PRJ.filter(p=>p.c===x.k);
   const pjh=pj.length?`<h4 style="font-family:Archivo,sans-serif;font-size:18px;margin:24px 0 12px">${en()?EN.ui.proj:'Projekt z předmětu'}</h4>`+pj.map(prjCard).join(''):'';
-  const rb=r?((en()&&EN.R&&EN.R[k])||(en()?`<p class="note">${EN.ui.csonly}</p>`+r.h:r.h)):(pj.length?'':`<p>${x.st?esc(en()?(EN.ui.st[x.st]||x.st):x.st)+'.':(en()?EN.ui.empty:'Reflexi k tomuto předmětu teprve připravuji.')}</p>`);
+  const rb=r?((en()&&EN.R&&EN.R[k])||(en()?`<p class="note">${EN.ui.csonly}</p>`+r.h:r.h)):(pj.length||!x.st?'':`<p>${esc(en()?(EN.ui.st[x.st]||x.st):x.st)}.</p>`);
   show(meta,nm(x),rb+pjh,x.f);
 }
 R['plan-1sem']={d:'podzim 2023',h:'<p>Ahoj, jmenuji se Vašek a&nbsp;studuji první semestr magisterského studijního programu oboru Informační studia a&nbsp;knihovnictví na Filozofické fakultě Masarykovy univerzity. V&nbsp;rámci studia mám v&nbsp;plánu se nejvíce zaměřit na designovou a&nbsp;datovou profilaci. Obě tyto oblasti jsou mi blízké, jelikož jsem se s&nbsp;nimi již setkal v&nbsp;minulém studiu. V&nbsp;současné době mě také hodně zajímá problematika umělé inteligence a&nbsp;obecně předměty zaměřené na moderní technologie. Jsem tedy moc rád, že na KISKu existují také předměty z&nbsp;této oblasti.</p><p>Bakalářský titul jsem získal na fakultě informatiky a&nbsp;statistiky Vysoké školy ekonomické v&nbsp;Praze. Studium bylo určitě zajímavé, ale s&nbsp;postupem času jsem si uvědomil, že by bylo dobré vyměnit jak školu, tak i&nbsp;město, ve kterém budu studovat své navazující studium.</p><p>Přestože bylo studium hodně užitečné, tak jsem si taky uvědomil, že mi celou tu dobu chyběly více humanitně zaměřené předměty, které jsem předtím neměl možnost studovat. Proto jsem se rozhodl přihlásit se na navazující magisterské studium na KISK a&nbsp;myslím si, že to byla dobrá volba 🙂 Původně byla hlavní motivací pro mé studium na KISKu designová specializace. Po dalším prozkoumání jsem však zjistil, že KISK a&nbsp;obecně celá Masarykova univerzita nabízí mnoho zajímavých předmětů (například v&nbsp;datové profilaci), které mám v&nbsp;plánu si v&nbsp;budoucnu zapsat.</p><p>Do studia tedy vstupuji s&nbsp;tím, že se primárně zaměřím na specializace, kterým bych se chtěl v&nbsp;budoucnu věnovat. V&nbsp;současné době, ještě nejsem pevně rozhodnutý, zda to bude více designově, či datově zaměřené a&nbsp;proto mám zatím v&nbsp;plánu studovat předměty obou specializací. Vedle toho však rozhodně plánuji využít velký výběr volitelných předmětů na Masarykově univerzitě.</p>'};POST['plan-1sem']=['Plán a očekávání od studia','Cesta studiem · 1. semestr'];
@@ -568,7 +570,7 @@ const L_CS=[
  `<div class="sig"><span class="code">KISK / NMgr</span><span class="code">FF MU</span></div><h3>Géryk, Václav</h3><dl><dt>Obor</dt><dd>Informační studia a knihovnictví (jednooborové)</dd><dt>Specializace</dt><dd>Design informačních služeb</dd><dt>DP</dt><dd>Uživatelská zkušenost s AI chatboty v zákaznickém servisu a podpoře</dd></dl>`,
  `<div class="sig"><span class="code">PRAXE</span><span class="code">TUTOR</span></div><h3>Tutorská praxe</h3><dl><dt>KISK FF MU</dt><dd>od 2026 · online kurz CŽV „AI v praxi: Od nápadu k prototypu“ (cca 60 účastníků)</dd><dt>FI MU</dt><dd>od 2024 · tutor PV110 Základy filmové řeči, laboratoř LEMMA</dd></dl>`,
  `<div class="sig"><span class="code">ZÁJMY</span><span class="code">DESIGN · AI</span></div><h3>Čemu se věnuji</h3><ul><li>Design služeb</li><li>Uživatelský výzkum</li><li>AI prototypování</li><li>Grafický design</li><li>Fotografie</li><li>Film</li></ul>`,
- `<div class="sig"><span class="code">KONTAKT</span><span class="code">Brno</span></div><h3>Napište mi</h3><dl><dt>E-mail</dt><dd>vageryk@gmail.com</dd><dt>LinkedIn</dt><dd>Václav Géryk</dd></dl>`
+ `<div class="sig"><span class="code">KONTAKT</span><span class="code">Brno</span></div><h3>Napište mi</h3><dl><dt>E-mail</dt><dd>vageryk@gmail.com</dd></dl>`
 ];
 const deck=document.getElementById('deck'),dn=document.getElementById('dn');
 const Lg=()=>en()?EN.L:L_CS;

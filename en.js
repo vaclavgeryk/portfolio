@@ -2,11 +2,11 @@
 window.EN={
 ui:{
  title:'Václav Géryk – portfolio',
- comp:'Compulsory',longterm:'long-term project',read:'Read reflection',proj:'Course project',prep:'Reflection in preparation',
+ comp:'Compulsory',longterm:'long-term project',read:'Read reflection',proj:'Course project',
  st:{'Odevzdáno':'Submitted','Leden 2027':'January 2027'},
  stats:['courses','ECTS credits','courses at FF MU','courses at FI MU'],
  all:'All',bysem:'By semester',course:'course',courses:'courses',semester:'semester',semesters:'semesters',sem:'Semester',
- compCourse:'compulsory course',empty:'I am still preparing the reflection for this course.',
+ compCourse:'compulsory course',
  close:'Close',prev:'Previous',next:'Next',of:'of',
  csonly:'This text is available in Czech only for now.',
  langBtn:'CZ',langLabel:'Přepnout do češtiny',langTitle:'Česky'
@@ -83,7 +83,7 @@ L:[
  `<div class="sig"><span class="code">KISK / NMgr</span><span class="code">FF MU</span></div><h3>Géryk, Václav</h3><dl><dt>Programme</dt><dd>Information Studies and Librarianship (single-field)</dd><dt>Specialisation</dt><dd>Information Services Design</dd><dt>Thesis</dt><dd>User Experience with AI Chatbots in Customer Service and Support</dd></dl>`,
  `<div class="sig"><span class="code">PRACTICE</span><span class="code">TUTOR</span></div><h3>Tutoring experience</h3><dl><dt>KISK FF MU</dt><dd>since 2026 · online lifelong-learning course "AI in Practice: From Idea to Prototype" (approx. 60 participants)</dd><dt>FI MU</dt><dd>since 2024 · tutor of PV110 Fundamentals of Film Language, LEMMA laboratory</dd></dl>`,
  `<div class="sig"><span class="code">INTERESTS</span><span class="code">DESIGN · AI</span></div><h3>What I work on</h3><ul><li>Service design</li><li>User research</li><li>AI prototyping</li><li>Graphic design</li><li>Photography</li><li>Film</li></ul>`,
- `<div class="sig"><span class="code">CONTACT</span><span class="code">Brno</span></div><h3>Write to me</h3><dl><dt>E-mail</dt><dd>vageryk@gmail.com</dd><dt>LinkedIn</dt><dd>Václav Géryk</dd></dl>`
+ `<div class="sig"><span class="code">CONTACT</span><span class="code">Brno</span></div><h3>Write to me</h3><dl><dt>E-mail</dt><dd>vageryk@gmail.com</dd></dl>`
 ],
 vsem:[
  ['Semester 1','Winter 2019/20',[['2AJ211','English for Economic Studies 1 (B2/C1)'],['4IZ151','Electronic Documents'],['3MG216','Fundamentals of Marketing for Informatics and Statistics'],['4IZ152','Presentation Techniques and Skills'],['2PR101','Law'],['4IZ110','Information and Communication Technologies']]],
@@ -95,10 +95,10 @@ vsem:[
 ],
 // static texts keyed by data-i
 s:{
- seg1:'Study',seg2:'Work',
- hero_role:'KISK student, information services design',
+ seg1:'Study',seg2:'CV',
+ hero_role:'KISK student, specialisation in Information Services Design',
  hero_p:'Study portfolio of my follow-up master\'s studies at the Faculty of Arts, Masaryk University. Who I am, why I study KISK, what I take away from the courses and where I am heading.',
- hero_b1:'Courses and reflections',hero_b2:'Work portfolio →',
+ hero_b1:'Courses and reflections',hero_b2:'CV →',
  hint:'Click the card',
  about_h:'About me',
  about_p1:'Hi, my name is Vašek and I study the follow-up master\'s programme Information Studies and Librarianship at the Faculty of Arts, Masaryk University, specialising in Information Services Design.',
@@ -143,8 +143,8 @@ s:{
  'p:clanek-kniha:p':'E-books, new sales channels and AI-narrated audiobooks alongside the printed book.',
  'p:clanek-vyzvy:h':'Creative challenges at KISK',
  'p:clanek-vyzvy:p':'A storyboard from an AI generator, a new use for the Malá Amerika brownfield and trends in podcasts.',
- prace_h:'Work portfolio',
- prace_p:'An overview of my professional experience, knowledge and skills. This part complements the study portfolio with what I do outside of classes: tutoring and production work, event organisation and volunteering.',
+ prace_h:'CV',
+ prace_p:'An overview of my professional experience, knowledge and skills. This part complements the study portfolio with what I do outside of classes.',
  prace_b:'← Study portfolio',
  zk_h:'Selected work and professional experience',
  job1:`<div class="when">02/2026 – present</div><div><h3>Tutor</h3><div class="org">Department of Information and Library Studies, Faculty of Arts, MU</div><ul>
@@ -170,9 +170,9 @@ s:{
     </ul></div>`,
  dov_h:'Knowledge and skills',
  sk1:'<b>Design and research</b><span>design thinking, service design, user research (questionnaires, interviews, eye-tracking), user testing, wireframing, interaction design and user interface (UI) design, accessibility, Figma, Miro, Adobe Illustrator, Photoshop.</span>',
- sk2:'<b>Educational technology</b><span>knowledge of IS MU in the Teacher role (creating interactive syllabi, notepads...), MS Office, MS Teams, Zoom, Miro, Notion, Umbraco CMS, using a VR headset in teaching, building portfolios (WordPress, prototyping with AI).</span>',
- sk3:'<b>AI</b><span>using AI and automation in education, creating my own Claude and Gemini skills, using university AI tools (Copilot, NotebookLM), deploying my own AI environment (LibreChat).</span>',
- sk4:'<b>Programming and development tools</b><span>HTML, CSS, JavaScript, Python, GitLab, Railway, v0 by Vercel</span>',
+ sk2:'<b>Educational technology</b><span>MS Office, MS Teams, Zoom, Miro, Notion, Umbraco CMS, using a VR headset in teaching.</span>',
+ sk3:'<b>AI</b><span>prompt engineering, prototyping with AI, using AI and automation in education, creating my own Claude and Gemini skills, using university AI tools (Copilot, NotebookLM), deploying my own AI environment (LibreChat).</span>',
+ sk4:'<b>Programming and development tools</b><span>HTML, CSS, JavaScript, TypeScript, Python, SQL, GitLab, GitHub</span>',
  sk5:'<b>Languages</b><span>Czech – native, English – B2 (FCE), Russian – B1</span>',
  sk6:'<b>Certificates</b><span>Elements of AI: Introduction to AI (University of Helsinki, 2026), Google Digital Garage (2022)</span>',
  dal_h:'Other experience and volunteering',

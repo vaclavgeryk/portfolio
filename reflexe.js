@@ -72,6 +72,10 @@ window.R={
 "d": "7. 12. 2026",
 "h": "<p>Ještě nevím : )</p>"
 },
+"ISKM48": {
+"d": "26. 12. 2026",
+"h": "<p>Service design workshop byl pro mě přínosný hlavně tím, že jsme si mohli designové metody vyzkoušet na reálném projektu. Oporou nám k tomu byly i materiály o projektu, ze kterých jsme mohli během semestru čerpat. V našem týmu jsme navrhovali aplikaci pro hledání lékaře v Jihomoravském kraji a prošli jsme při tom celým procesem Double Diamond, od výzkumu až po uživatelské testování. Nejcennější pro mě byla práce se skutečným výzkumem a to, že zadání vycházelo z reálných potřeb lidí. Téma pro mě bylo z velké části nové, takže jsem si hodně věcí musel dostudovat sám.</p>"
+},
 "HUMB006": {
 "d": "16. 6. 2024",
 "h": "<p>Předmět eye-tracking v sociálních a humanitních vědách má studentům představit obsluhu eye-trackingových zařízení, tvorbu experimentů a také analýzu dat z eye-trackingových studií. V jeho průběhu jsou také představeny aktuálně probíhající výzkumy z několika oblastí humanitních věd, kde je eye-trackingový výzkum využíván.</p><p>Přednášky byly zaměřeny na úvod do očních pohybů, eye-trackingových (ET) metod a zařízení. Metody vizualizace a zpracování ET dat a software pro analýzu dat byly důkladně probrány, stejně jako příprava, realizace a analýza vlastních pokusných eye-tracking projektů přímo v laboratoři. V naší skupině jsme se zaměřili na analýzu atraktivity určitých osob pomocí eye-trackingového a dotazníkového výzkumu.</p><p>V kurzu jsem ocenil zejména praktické ukázky a možnost práce s moderním vybavením. Získané znalosti z tohoto předmětu budu moci prakticky využít zejména v oblasti výzkumu a analýzy chování participantů v různých výzkumech uživatelské zkušenosti.</p>"
